@@ -701,7 +701,30 @@
         gap: 12px;
       }
     }
-  </style>
+  .file-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #d4af5f;
+  background: rgba(212, 175, 95, 0.12);
+  border: 1px solid rgba(212, 175, 95, 0.4);
+  border-radius: 4px;
+  text-decoration: none;
+  vertical-align: middle;
+  transition: all 0.2s ease;
+}
+
+.file-badge:hover {
+  color: #080a09;
+  background: #d4af5f;
+  border-color: #d4af5f;
+  box-shadow: 0 0 10px rgba(212, 175, 95, 0.45);
+}
+</style>
 </head>
 <body>
   <canvas id="miasma-canvas"></canvas>
@@ -948,7 +971,7 @@
           <div class="mil-sublist">
             <div><strong>원정선발대(Pathfinder Teams):</strong> 미개척 오염 지대에 최우선 투입되는 5인 1조 소규모 작전팀. 전투·기술 요원 4인과 레조넌트 1인으로 이루어지며, 극소수의 레조넌트 수에 맞춰 소수 팀만 시범 운용 중이다.</div>
             <div><strong>제1원정선발대 [Vanguard]:</strong> 에덴 내부 출신이나 군부·기득권층과 연고가 있는 인물이 상대적으로 많으며, 우수한 장비와 지원을 받는 정예 부대.</div>
-            <div><strong>제2원정선발대 [Hound]</strong></div>
+            <div><strong>제2원정선발대 [Hound]:</strong><a href="eden_hound_dossier.html" class="file-badge">[ 파일 열람 ]</a></div>
             <div><strong>회수·수송단(Salvage &amp; Logistics):</strong> 선발대가 확보한 안전 경로를 따라 진입해 식량, 연료, 구시대 유물을 도시로 운송하는 후속 부대.</div>
           </div>
         </div>
