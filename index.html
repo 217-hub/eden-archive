@@ -3,31 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EDEN — Hound Personnel Dossier (EDF-SMB-2062-H02)</title>
+  <title>EDEN — The Last Sanctuary (2062)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #080a09;
-      --bg-elevated: rgba(15, 19, 17, 0.82);
-      --bg-card: rgba(12, 16, 14, 0.92);
-      --border: rgba(130, 160, 142, 0.18);
-      --border-strong: rgba(212, 175, 95, 0.34);
+      --bg-elevated: rgba(15, 19, 17, 0.78);
+      --border: rgba(130, 160, 142, 0.16);
+      --border-strong: rgba(212, 175, 95, 0.32);
       --text: #e4ebe6;
-      --text-muted: #98a89d;
+      --text-muted: #94a399;
       --text-dim: #66756c;
       --gold: #d4af5f;
       --gold-soft: rgba(212, 175, 95, 0.14);
       --sage: #6ab08a;
       --sage-soft: rgba(106, 176, 138, 0.12);
+      --yellow: #d9a441;
       --red: #c94e4e;
-      --red-soft: rgba(201, 78, 78, 0.12);
-      --cyan: #67b7c4;
-      --cyan-soft: rgba(103, 183, 196, 0.10);
+      --black-core: #8f9aa3;
       --font-kr: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Noto Sans KR', monospace;
-      --font-en: 'Cinzel', 'Noto Sans KR', serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-en: 'Cinzel', serif;
     }
 
     * {
@@ -44,12 +42,18 @@
       background-color: var(--bg);
       color: var(--text);
       font-family: var(--font-kr);
-      line-height: 1.72;
+      line-height: 1.75;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient Canvas + Grid */
+    .kr-sub {
+      font-family: var(--font-kr);
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    /* Ambient Background Canvas */
     #miasma-canvas {
       position: fixed;
       inset: 0;
@@ -57,21 +61,10 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.6;
+      opacity: 0.65;
     }
 
-    .sf-grid-overlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background-image:
-        linear-gradient(to right, rgba(106, 176, 138, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(106, 176, 138, 0.035) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse at 50% 25%, black 20%, transparent 85%);
-    }
-
+    /* Reading Progress Bar */
     .progress-bar {
       position: fixed;
       top: 0;
@@ -84,7 +77,7 @@
       transition: width 0.08s linear;
     }
 
-    /* Sticky Top Nav */
+    /* Sticky Minimal Navigation */
     nav.top-nav {
       position: fixed;
       top: 0;
@@ -95,7 +88,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 clamp(16px, 4vw, 48px);
-      background: rgba(8, 10, 9, 0.8);
+      background: rgba(8, 10, 9, 0.72);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -124,12 +117,15 @@
 
     .nav-links {
       display: flex;
-      gap: 16px;
+      gap: 18px;
       list-style: none;
       overflow-x: auto;
       scrollbar-width: none;
     }
-    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
 
     .nav-links a {
       font-family: var(--font-mono);
@@ -140,192 +136,420 @@
       white-space: nowrap;
       transition: color 0.25s ease;
     }
+
     .nav-links a:hover,
     .nav-links a.active {
       color: var(--gold);
     }
 
+    /* Main Container */
     main {
       position: relative;
       z-index: 1;
-      max-width: 1080px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 96px clamp(18px, 4vw, 36px) 120px;
+      padding: 0 clamp(18px, 4vw, 36px) 120px;
     }
 
-    /* Electronic Document Header */
-    .dossier-header {
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      background: linear-gradient(180deg, rgba(16, 21, 18, 0.92), rgba(10, 13, 11, 0.88));
-      padding: clamp(24px, 4vw, 38px);
+    /* Hero Section */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding-top: 72px;
+    }
+
+    .hero-aura {
+      position: absolute;
+      width: min(560px, 85vw);
+      height: min(560px, 85vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 95, 0.14) 0%, rgba(106, 176, 138, 0.06) 38%, rgba(8, 10, 9, 0) 70%);
+      filter: blur(18px);
+      animation: auraBreath 6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.24em;
+      color: var(--sage);
+      border: 1px solid rgba(106, 176, 138, 0.3);
+      background: var(--sage-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 26px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: var(--font-en);
+      font-size: clamp(3rem, 9vw, 6.2rem);
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      line-height: 1.1;
+      color: #f4f7f5;
+      text-shadow: 0 0 42px rgba(212, 175, 95, 0.22);
+      margin-left: 0.24em;
+    }
+
+    .hero-sub {
+      font-family: var(--font-mono);
+      font-size: clamp(0.82rem, 2vw, 1.02rem);
+      letter-spacing: 0.32em;
+      color: var(--gold);
+      margin-top: 16px;
+      margin-left: 0.32em;
+      text-transform: uppercase;
+    }
+
+    .hero-desc {
+      max-width: 620px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-top: 28px;
+      font-weight: 300;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      color: var(--text-dim);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(180deg, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* Section Styling */
+    section {
+      padding: 84px 0 36px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 38px;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3.2vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #f0f5f2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .section-title span.en {
+      font-family: var(--font-en);
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: var(--text-dim);
+    }
+
+    /* Glass Card */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 26px 28px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(130, 160, 142, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #edf3ef;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .card-title .en-inline {
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: linear-gradient(180deg, var(--sage), var(--gold), rgba(212, 175, 95, 0.15));
+    }
+
+    .tl-item {
+      position: relative;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .tl-item:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -26px;
+      top: 26px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 12px rgba(212, 175, 95, 0.6);
+    }
+
+    .tl-year {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    .tl-item p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 16px;
+    }
+
+    /* Mutant Code Cards */
+    .code-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 20px;
       position: relative;
       overflow: hidden;
-      margin-bottom: 28px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .dossier-header::before {
+    .code-card::before {
       content: '';
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), var(--sage), transparent);
+      height: 3px;
     }
 
-    .org-line {
+    .code-green::before { background: var(--sage); }
+    .code-yellow::before { background: var(--yellow); }
+    .code-red::before { background: var(--red); }
+    .code-black::before { background: linear-gradient(90deg, #3c444a, #cfd8df, #3c444a); }
+
+    .code-green:hover { border-color: rgba(106, 176, 138, 0.55); box-shadow: 0 10px 28px rgba(106, 176, 138, 0.12); transform: translateY(-3px); }
+    .code-yellow:hover { border-color: rgba(217, 164, 65, 0.55); box-shadow: 0 10px 28px rgba(217, 164, 65, 0.12); transform: translateY(-3px); }
+    .code-red:hover { border-color: rgba(201, 78, 78, 0.55); box-shadow: 0 10px 28px rgba(201, 78, 78, 0.14); transform: translateY(-3px); }
+    .code-black:hover { border-color: rgba(207, 216, 223, 0.45); box-shadow: 0 10px 28px rgba(255, 255, 255, 0.08); transform: translateY(-3px); }
+
+    .code-label {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.16em;
-      color: var(--sage);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .code-green .code-label { color: var(--sage); }
+    .code-yellow .code-label { color: var(--yellow); }
+    .code-red .code-label { color: var(--red); }
+    .code-black .code-label { color: #dce3e8; }
+
+    .code-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Population Ratio Bar */
+    .ratio-box {
+      margin-top: 22px;
+      padding: 22px 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .ratio-header {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
       margin-bottom: 10px;
     }
 
-    .dossier-header h1 {
-      font-family: var(--font-en);
-      font-size: clamp(1.7rem, 4vw, 2.6rem);
-      letter-spacing: 0.12em;
-      color: #f4f7f5;
-      margin-bottom: 6px;
-    }
-
-    .dossier-sub {
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      color: var(--gold);
-      letter-spacing: 0.08em;
-      margin-bottom: 20px;
-    }
-
-    .doc-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .doc-meta-item {
-      padding: 10px 14px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border);
-    }
-
-    .doc-meta-item .k {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.12em;
-      color: var(--text-dim);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .doc-meta-item .v {
-      font-size: 0.84rem;
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .warning-banner {
-      padding: 12px 16px;
-      border-radius: 6px;
-      background: var(--red-soft);
-      border: 1px solid rgba(201, 78, 78, 0.35);
-      font-size: 0.82rem;
-      color: #e8b5b5;
+    .ratio-track {
+      height: 10px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
       display: flex;
-      gap: 10px;
-      align-items: flex-start;
     }
 
-    .warning-banner .warn-tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #f08080;
-      letter-spacing: 0.08em;
-      white-space: nowrap;
-      margin-top: 2px;
+    .ratio-eden {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), #e9cf93);
+      box-shadow: 0 0 16px rgba(212, 175, 95, 0.65);
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Quick Jump Strip */
-    .roster-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 40px;
+    .ratio-outskirts {
+      height: 100%;
+      flex: 1;
+      background: rgba(106, 176, 138, 0.22);
     }
 
-    .roster-pill {
+    .ratio-caption {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Hierarchy List */
+    .tier-list {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      padding: 13px 16px;
-      border-radius: 8px;
+      gap: 12px;
+    }
+
+    .tier-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 18px;
+      align-items: baseline;
+      padding: 16px 22px;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
-      text-decoration: none;
-      transition: border-color 0.25s ease, transform 0.25s ease;
+      border-left: 3px solid var(--sage);
+      border-radius: 8px;
     }
 
-    .roster-pill:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
+    .tier-item.t1 { border-left-color: var(--gold); }
+    .tier-item.t2 { border-left-color: #b79c63; }
+    .tier-item.t3 { border-left-color: var(--sage); }
+    .tier-item.t4 { border-left-color: #4f6359; }
 
-    .roster-pill .code {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      color: var(--gold);
-    }
-
-    .roster-pill .name {
+    .tier-name {
       font-weight: 700;
+      color: #edf3ef;
       font-size: 0.96rem;
-      color: #f0f5f2;
     }
 
-    .roster-pill .role {
-      font-size: 0.78rem;
+    .tier-desc {
       color: var(--text-muted);
+      font-size: 0.92rem;
     }
 
-    /* Character Card */
-    .dossier-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: clamp(20px, 3.4vw, 32px);
-      margin-bottom: 32px;
-      position: relative;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: border-color 0.3s ease;
+    /* Resonant Highlight Callout */
+    .lead-box {
+      padding: 24px 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(212, 175, 95, 0.08), rgba(15, 19, 17, 0.85));
+      border: 1px solid var(--border-strong);
+      margin-bottom: 22px;
+      font-size: 0.98rem;
+      color: #e9efe9;
     }
 
-    .dossier-card:hover {
-      border-color: rgba(130, 160, 142, 0.36);
+    .canary-accent {
+      color: var(--gold);
+      font-weight: 600;
+      border-bottom: 1px solid rgba(212, 175, 95, 0.45);
+      padding-bottom: 1px;
     }
 
-    .card-top-bar {
+    /* Pill / Tag Chips */
+    .chip-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 22px;
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.12em;
+      gap: 8px;
+      margin-top: 14px;
     }
 
-    .file-id { color: var(--gold); }
-
-    .clearance {
+    .chip {
+      font-family: var(--font-kr);
+      font-size: 0.78rem;
+      font-weight: 500;
       color: var(--sage);
       background: var(--sage-soft);
       border: 1px solid rgba(106, 176, 138, 0.28);
@@ -333,263 +557,96 @@
       border-radius: 999px;
     }
 
-    .clearance.lvl4 {
-      color: #8ad2de;
-      background: var(--cyan-soft);
-      border-color: rgba(103, 183, 196, 0.35);
-    }
-
-    .dossier-grid {
-      display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
-      gap: 28px;
-      align-items: start;
-    }
-
-    /* Portrait Slot */
-    .photo-frame {
-      position: relative;
-      aspect-ratio: 3 / 4;
-      width: 100%;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid rgba(212, 175, 95, 0.35);
-      background: radial-gradient(circle at 50% 35%, rgba(106, 176, 138, 0.12), rgba(8, 10, 9, 0.96) 72%);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 12px;
-    }
-
-    .photo-frame::before,
-    .photo-frame::after {
-      content: '';
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-color: var(--gold);
-      pointer-events: none;
-      z-index: 3;
-    }
-    .photo-frame::before { top: 6px; left: 6px; border-top: 2px solid; border-left: 2px solid; }
-    .photo-frame::after { bottom: 6px; right: 6px; border-bottom: 2px solid; border-right: 2px solid; }
-
-    .photo-frame img.portrait-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-    }
-
-    .photo-scanline {
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 3px,
-        rgba(103, 183, 196, 0.04) 3px,
-        rgba(103, 183, 196, 0.04) 4px
-      );
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .photo-hud-top,
-    .photo-hud-bottom {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.1em;
-      color: rgba(228, 235, 230, 0.72);
-    }
-
-    .photo-placeholder {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 12px;
-    }
-    .photo-placeholder .icon {
-      font-family: var(--font-mono);
-      font-size: 1.4rem;
-      color: var(--gold);
-      margin-bottom: 6px;
-      display: block;
-    }
-    .photo-placeholder .label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      color: var(--text);
-      display: block;
-      margin-bottom: 4px;
-    }
-    .photo-placeholder .hint {
-      font-size: 0.75rem;
-      color: var(--text-dim);
-    }
-
-    /* Profile Content */
-    .char-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 10px 14px;
-      margin-bottom: 4px;
-    }
-
-    .char-name {
-      font-size: clamp(1.32rem, 2.5vw, 1.75rem);
-      font-weight: 700;
-      color: #f3f7f4;
-    }
-
-    .char-callsign {
-      font-family: var(--font-kr);
-      font-size: 0.82rem;
-      color: var(--gold);
-      background: var(--gold-soft);
-      border: 1px solid rgba(212, 175, 95, 0.28);
-      padding: 2px 10px;
-      border-radius: 999px;
-    }
-
-    .char-role {
-      font-size: 0.92rem;
-      color: var(--sage);
-      margin-bottom: 14px;
-      font-weight: 500;
-    }
-
-    /* Compact Biometric Spec Row */
-    .spec-grid {
+    /* Military Sub-cards */
+    .mil-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 18px;
+      margin-top: 18px;
     }
 
-    .spec-box {
-      padding: 9px 12px;
-      border-radius: 7px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border);
+    .mil-grid .mil-full {
+      grid-column: 1 / -1;
     }
 
-    .spec-box .k {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.12em;
-      color: var(--text-dim);
-      display: block;
-      margin-bottom: 2px;
+    @media (max-width: 900px) {
+      .mil-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .mil-grid .mil-third {
+        grid-column: 1 / -1;
+      }
     }
 
-    .spec-box .v {
-      font-size: 0.88rem;
-      color: var(--text);
-      font-weight: 500;
+    @media (max-width: 640px) {
+      .mil-grid {
+        grid-template-columns: 1fr;
+      }
+      .mil-grid .mil-third,
+      .mil-grid .mil-full {
+        grid-column: auto;
+      }
     }
 
-    .field-list {
+    .mil-sublist {
+      margin-top: 12px;
+      padding-left: 16px;
+      border-left: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 8px;
     }
 
-    .field-block {
-      padding-top: 12px;
-      border-top: 1px solid rgba(130, 160, 142, 0.12);
-    }
-
-    .field-label {
-      font-family: var(--font-kr);
-      font-size: 0.74rem;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .field-text {
-      font-size: 0.92rem;
+    .mil-sublist div {
+      font-size: 0.89rem;
       color: var(--text-muted);
     }
 
-    .eval-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+    .mil-sublist strong {
+      color: #dfe8e2;
     }
 
-    .eval-list li {
+    /* Lustration Ascension Beam */
+    .lustration-banner {
       position: relative;
-      padding-left: 14px;
-      font-size: 0.91rem;
-      color: var(--text-muted);
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(12, 16, 14, 0.9), rgba(20, 22, 16, 0.82));
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 42px clamp(24px, 5vw, 48px);
     }
 
-    .eval-list li::before {
-      content: '▸';
+    .ascension-beam {
       position: absolute;
-      left: 0;
-      color: var(--sage);
-      font-size: 0.8rem;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 100%;
+      background: linear-gradient(0deg, rgba(212, 175, 95, 0.16) 0%, rgba(212, 175, 95, 0.04) 55%, transparent 100%);
+      filter: blur(22px);
+      pointer-events: none;
+      animation: beamGlow 5s ease-in-out infinite;
     }
 
-    .eval-list strong {
-      color: #edf3ef;
-    }
-
-    /* Redacted Tag */
-    .redacted {
+    .lustration-date {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: #d9a4a4;
-      background: rgba(201, 78, 78, 0.14);
-      border: 1px solid rgba(201, 78, 78, 0.35);
-      padding: 1px 6px;
-      border-radius: 4px;
-    }
-
-    /* SMB Observation Quote Box */
-    .smb-note {
-      margin-top: 16px;
-      padding: 14px 18px;
-      border-radius: 8px;
-      background: rgba(212, 175, 95, 0.055);
-      border-left: 3px solid var(--gold);
-      font-size: 0.88rem;
-      color: #d8e2dc;
-      font-style: italic;
-    }
-
-    .smb-note.classified {
-      background: var(--cyan-soft);
-      border-left-color: var(--cyan);
-    }
-
-    .smb-note .tag {
-      font-family: var(--font-kr);
-      font-style: normal;
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
+      font-size: 0.82rem;
+      letter-spacing: 0.22em;
       color: var(--gold);
+      margin-bottom: 10px;
       display: block;
-      margin-bottom: 6px;
     }
 
-    .smb-note.classified .tag {
-      color: var(--cyan);
+    .lustration-banner h3 {
+      font-family: var(--font-en);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: #f7f4eb;
+      margin-bottom: 14px;
+      letter-spacing: 0.08em;
     }
 
+    /* Footer */
     footer {
       text-align: center;
       padding: 48px 20px 64px;
@@ -602,332 +659,335 @@
       z-index: 1;
     }
 
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Keyframes */
     @keyframes corePulse {
       0%, 100% { transform: scale(1); opacity: 0.85; }
       50% { transform: scale(1.3); opacity: 1; }
     }
 
-    @media (max-width: 900px) {
-      .doc-meta-grid { grid-template-columns: 1fr; }
-      .roster-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .dossier-grid { grid-template-columns: 210px minmax(0, 1fr); gap: 20px; }
+    @keyframes auraBreath {
+      0%, 100% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    @keyframes beamGlow {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.95; }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.35; transform: scaleY(0.85); transform-origin: top; }
+      50% { opacity: 1; transform: scaleY(1); transform-origin: top; }
     }
 
     @media (max-width: 640px) {
-      .roster-strip { grid-template-columns: 1fr; }
-      .dossier-grid { grid-template-columns: 1fr; }
-      .photo-frame { max-width: 260px; margin: 0 auto; }
-      .spec-grid { grid-template-columns: 1fr; }
-      .nav-links { gap: 12px; }
+      .tier-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .nav-links {
+        gap: 12px;
+      }
     }
   </style>
 </head>
 <body>
   <canvas id="miasma-canvas"></canvas>
-  <div class="sf-grid-overlay"></div>
   <div class="progress-bar" id="progressBar"></div>
 
   <nav class="top-nav">
-    <a href="eden_world_setting_final-v2_2.html" class="nav-brand">
+    <a href="#top" class="nav-brand">
       <span class="dot"></span>
       <span>EDEN 2062</span>
     </a>
-    <ul class="nav-links">
-      <li><a href="#hnd01">HND-01</a></li>
-      <li><a href="#hnd02">HND-02</a></li>
-      <li><a href="#hnd03">HND-03</a></li>
-      <li><a href="#hnd04">HND-04</a></li>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#s1">01 TIMELINE</a></li>
+      <li><a href="#s2">02 MIASMA</a></li>
+      <li><a href="#s3">03 MUTANTS</a></li>
+      <li><a href="#s4">04 CORE</a></li>
+      <li><a href="#s5">05 SOCIETY</a></li>
+      <li><a href="#s6">06 RESONANT</a></li>
+      <li><a href="#s7">07 EDF</a></li>
+      <li><a href="#s8">08 LUSTRATION</a></li>
     </ul>
   </nav>
 
-  <main>
-    <header class="dossier-header">
-      <div class="org-line">EDEN DEFENSE FORCE — JOINT COMMAND &amp; SPECIAL MANAGEMENT BUREAU</div>
-      <h1>PERSONNEL DOSSIER</h1>
-      <div class="dossier-sub">EXPEDITIONARY CORPS : PATHFINDER UNIT 02 [HOUND]</div>
-
-      <div class="doc-meta-grid">
-        <div class="doc-meta-item">
-          <span class="k">문서 번호</span>
-          <span class="v">EDF-SMB-2062-H02</span>
-        </div>
-        <div class="doc-meta-item">
-          <span class="k">열람 등급</span>
-          <span class="v">LEVEL 3 (작전 지휘관·배속 자산 / 일부 말소)</span>
-        </div>
-        <div class="doc-meta-item">
-          <span class="k">작성 부서</span>
-          <span class="v">원정사령부 인사과 / 특무관리국 감찰실 합동 편찬</span>
-        </div>
-      </div>
-
-      <div class="warning-banner">
-        <span class="warn-tag">[WARNING]</span>
-        <span>본 문서의 무단 복제 및 성벽 외부 반출 적발 시 즉각 시민권 박탈 및 최전선 징벌 부대로 이관됨.</span>
+  <main id="top">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-aura"></div>
+      <div class="hero-badge">WORLD ARCHIVE · EARLY ERA, 2062</div>
+      <h1>EDEN</h1>
+      <div class="hero-sub">THE LAST SANCTUARY</div>
+      <p class="hero-desc">
+        2062.<br />
+        대재난으로부터 8년, 폐허 속에 세워진 방벽 도시 에덴 건립 후 5년.<br />
+        인류의 숨 쉴 권리는 오로지 낙원이 독점한다.
+      </p>
+      <div class="scroll-hint">
+        <span>SCROLL</span>
+        <div class="scroll-line"></div>
       </div>
     </header>
 
-    <div class="roster-strip">
-      <a class="roster-pill" href="#hnd01">
-        <span class="code">HND-01 · BISHOP</span>
-        <span class="name">다미안 로스</span>
-        <span class="role">192cm / 95kg · 팀 리더</span>
-      </a>
-      <a class="roster-pill" href="#hnd02">
-        <span class="code">HND-02 · ANCHOR</span>
-        <span class="name">코아 쇼</span>
-        <span class="role">201cm / 118kg · 전투·호위</span>
-      </a>
-      <a class="roster-pill" href="#hnd03">
-        <span class="code">HND-03 · ROMEO</span>
-        <span class="name">레오나르도 밀러</span>
-        <span class="role">189cm / 82kg · 정찰·저격</span>
-      </a>
-      <a class="roster-pill" href="#hnd04">
-        <span class="code">HND-04 · PATCH</span>
-        <span class="name">노아 리드</span>
-        <span class="role">185cm / 79kg · 의무·기술</span>
-      </a>
-    </div>
-
-    <!-- [HND-01] Damian Ross -->
-    <article id="hnd01" class="dossier-card">
-      <div class="card-top-bar">
-        <span class="file-id">[HND-01] // DAMIAN ROSS</span>
-        <span class="clearance">LEVEL 3 CLEARANCE</span>
+    <!-- 1. Timeline -->
+    <section id="s1" class="reveal">
+      <div class="section-header">
+        <span class="section-num">ARCHIVE 01</span>
+        <h2 class="section-title">세계관 개요 및 연대기 <span class="en">WORLD OVERVIEW &amp; TIMELINE</span></h2>
       </div>
-      <div class="dossier-grid">
-        <div class="photo-frame">
-          <div class="photo-scanline"></div>
-          <div class="photo-hud-top"><span>CAM-01</span><span>HND-01</span></div>
-          <!-- <img class="portrait-img" src="images/damian.jpg" alt="다미안 로스 초상" /> -->
-          <div class="photo-placeholder">
-            <span class="icon">[ + ]</span>
-            <span class="label">PORTRAIT SLOT</span>
-            <span class="hint">이미지 URL 또는 파일 연결</span>
-          </div>
-          <div class="photo-hud-bottom"><span>BISHOP</span><span>ACTIVE</span></div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">2050<span class="kr-sub">년대 초반 — 1차 위기</span></div>
+          <p>극단적인 지구온난화로 해수면 상승, 식량난, 이상기후가 심화되며 기존 국제 질서가 흔들리기 시작했다.</p>
         </div>
-
-        <div>
-          <div class="char-head">
-            <h2 class="char-name">다미안 로스 (Damian Ross)</h2>
-            <span class="char-callsign">비숍 (Bishop)</span>
-          </div>
-          <div class="char-role">팀 리더 (작전 지휘·중거리 화력) · 재난 이전 민간군사기업(PMC) 요원 → 과도기 사설 경호대장 → 원정사령부 특별 임관</div>
-
-          <div class="spec-grid">
-            <div class="spec-box"><span class="k">HEIGHT</span><span class="v">192cm</span></div>
-            <div class="spec-box"><span class="k">WEIGHT</span><span class="v">95kg</span></div>
-            <div class="spec-box"><span class="k">CLASSIFICATION</span><span class="v">특별 임관</span></div>
-          </div>
-
-          <div class="field-list">
-            <div class="field-block">
-              <span class="field-label">신원 및 편입 경위</span>
-              <p class="field-text">
-                구시대 분쟁 지역 계약직 용병 출신. 에덴 건립 초기, 내부 유력 인사 <span class="redacted">[열람 불가: LEVEL 5 보안]</span>의 사설 무력을 총괄했으나 코어 배분권을 둘러싼 위원회 내부 숙청 과정에서 고용주 측이 실각함. 처분 대상 명단에 올랐으나, 본인이 보유한 내부 기밀 침묵 및 외곽 개척 성과 상납을 조건으로 원정선발대 지휘관 보직을 역제안하여 수용됨.
-              </p>
-            </div>
-
-            <div class="field-block">
-              <span class="field-label">작전 행동 양식 및 전술 평가</span>
-              <ul class="eval-list">
-                <li>교전 수칙 준수율은 낮으나 생환율과 임무 달성률은 원정사령부 내 최상위권 유지.</li>
-                <li>정면 교전보다 지형 유인, 심리적 압박, 소모율 최소화를 우선시함. 아군 부상 발생 시 상부 지시보다 분대원 회수를 우선하는 독단적 지휘 경향이 수차례 보고됨.</li>
-                <li><strong>보급창 특기 사항:</strong> 정규 보급 외 경로로 상급 방호 코트 및 총기 개조 부품을 지속 확보 중. 암시장 유착 정황이 의심되나 작전 효율을 고려해 묵인 상태.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="smb-note">
-            <span class="tag">특무관리국 감찰 소견</span>
-            “상층부 대면 시 지극히 협조적이고 정중한 태도를 유지하나, 제출하는 작전 보고서의 탄약 소모량과 회수 물자 내역에 상시 미세한 오차가 존재함. 충성심은 전무하며 철저히 이해타산에 따라 움직이는 인물. 단, 자신의 통제하에 들어온 인원과 ‘배속 자산(레조넌트)’에 대해서는 강한 독점적 보호 성향을 보이므로, 자산의 현장 생존 보장을 위한 방패막이로는 최적의 지휘관임.”
-          </div>
+        <div class="tl-item">
+          <div class="tl-year">2054<span class="kr-sub">년 — 대재난 발생</span></div>
+          <p>온난화를 해결하기 위해 강행한 인류의 범지구적 기후 제어 프로젝트가 치명적인 실패를 일으키며 대기 전체가 유해 물질로 오염되었다. 이후 변이체의 출현과 환경 악화로 인류의 대부분이 소멸하고 기존 국가 체계는 완전히 붕괴했다.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2057<span class="kr-sub">년 — 에덴 건립</span></div>
+          <p>폐허 속에서 오염을 정화하는 거대 ‘코어’가 발견되었고, 살아남은 군부와 기득권층이 결탁해 코어를 중심으로 방벽과 정화 설비를 세우며 폐쇄 도시 <strong>에덴(Eden)</strong>의 기틀을 잡았다.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2062<span class="kr-sub">년 현재</span></div>
+          <p>대재난으로부터 8년, 에덴 건립으로부터 5년이 흐른 과도기다. 외부에서 생활하는 인간은 반드시 방독면과 보호 장비에 의존해야 하며, 에덴은 인류의 마지막 낙원이자 소수의 권력층이 생존 자원을 독점하는 도시로 자리 잡았다.</p>
         </div>
       </div>
-    </article>
+    </section>
 
-    <!-- [HND-02] Koa Shaw -->
-    <article id="hnd02" class="dossier-card">
-      <div class="card-top-bar">
-        <span class="file-id">[HND-02] // KOA SHAW</span>
-        <span class="clearance">LEVEL 3 CLEARANCE</span>
+    <!-- 2. Contamination -->
+    <section id="s2" class="reveal">
+      <div class="section-header">
+        <span class="section-num">ARCHIVE 02</span>
+        <h2 class="section-title">재난과 오염 <span class="en">THE CONTAMINATION</span></h2>
       </div>
-      <div class="dossier-grid">
-        <div class="photo-frame">
-          <div class="photo-scanline"></div>
-          <div class="photo-hud-top"><span>CAM-02</span><span>HND-02</span></div>
-          <!-- <img class="portrait-img" src="images/koa.jpg" alt="코아 쇼 초상" /> -->
-          <div class="photo-placeholder">
-            <span class="icon">[ + ]</span>
-            <span class="label">PORTRAIT SLOT</span>
-            <span class="hint">이미지 URL 또는 파일 연결</span>
-          </div>
-          <div class="photo-hud-bottom"><span>ANCHOR</span><span>ACTIVE</span></div>
+      <p style="color:var(--text-muted); margin-bottom:22px;">
+        대기 중 유해 입자(오염 대기, 공식 명칭: <strong style="color:var(--sage);">미아즈마 / Miasma</strong>)에 장기간 노출되면 체내에 오염이 축적되어 신체가 변이한다.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="color:var(--sage);">오염 경로</div>
+          <p>오염된 대기 흡입, 변이체의 체액·조직 접촉.</p>
         </div>
-
-        <div>
-          <div class="char-head">
-            <h2 class="char-name">코아 쇼 (Koa Shaw)</h2>
-            <span class="char-callsign">앵커 (Anchor)</span>
-          </div>
-          <div class="char-role">전투 및 근접 호위 (선봉 돌파·자산 전담 경호) · 외곽 유랑 생존자 (비정규 징집)</div>
-
-          <div class="spec-grid">
-            <div class="spec-box"><span class="k">HEIGHT</span><span class="v">201cm</span></div>
-            <div class="spec-box"><span class="k">WEIGHT</span><span class="v">118kg</span></div>
-            <div class="spec-box"><span class="k">CLASSIFICATION</span><span class="v">비정규 징집</span></div>
-          </div>
-
-          <div class="field-list">
-            <div class="field-block">
-              <span class="field-label">신원 및 편입 경위</span>
-              <p class="field-text">
-                서부 해안 지대 출신 민간인. 외곽 제4방어선 인근에서 수송대를 습격한 변이체(Code Green 다수 및 Code Yellow 1개체) 무리를 화기 없이 근접 도검류만으로 단독 분쇄한 현장이 수비대에 포착됨. 신체 능력이 규격 외로 판정되어 즉각 징집 제안. 대상자는 직계 가족 전원의 에덴 내부 수용을 요구했으나 규정상 기각되었으며, 변이 징후가 관측된 연소자 자매 <span class="redacted">[관리번호 R-███, 특무관리국 이관 여부는 본 등급에서 열람 불가]</span> 및 보호자 1인에 한해 내부 거주를 허가하는 조건부 계약으로 입대함.
-              </p>
-            </div>
-
-            <div class="field-block">
-              <span class="field-label">작전 행동 양식 및 전술 평가</span>
-              <ul class="eval-list">
-                <li>거치형 대구경 중화기를 도보 기동 간 단독 운용 가능한 유일한 인력. 실내 및 협소 지형 진입 시 대형 마체테를 이용한 무소음 척살 수행.</li>
-                <li>명령 복종도 양호. 다만 민간인 생존자 조우 시 불필요한 구호 행위로 작전 시간을 지연시킨 전례가 2건 기록됨.</li>
-                <li>비번 시 지급된 개인 보급품(정화 필터, 비상식량 등)을 성벽 외곽 거주 가족에게 반출하는 행위가 확인되었으나, 이탈 방지를 위한 유화책 일환으로 허가됨.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="smb-note">
-            <span class="tag">특무관리국 감찰 소견</span>
-            “위압적인 체격과 살상력에 반해 비전투 인원—특히 배속된 레조넌트—에 대한 물리적 접촉 시 극도로 통제되고 조심스러운 행동 양식을 보임. 외곽에 남은 가족의 안전 보장이 곧 목줄로 작용하고 있어 반란 및 탈영 위험도는 0%에 수렴함. 자산의 물리적 손실을 막을 최우선 육탄 방어벽으로 활용할 것.”
-          </div>
+        <div class="card">
+          <div class="card-title" style="color:var(--gold);">진행 양상</div>
+          <p>초기 호흡기·신체 이상 증상으로 시작해 한계를 넘으면 지성과 자아를 상실한 ‘변이체’가 된다. 진행 속도는 노출량, 개인 저항력, 정화 여부에 따라 차이를 보인다.</p>
         </div>
       </div>
-    </article>
+    </section>
 
-    <!-- [HND-03] Leonardo Miller -->
-    <article id="hnd03" class="dossier-card">
-      <div class="card-top-bar">
-        <span class="file-id">[HND-03] // LEONARDO MILLER</span>
-        <span class="clearance">LEVEL 3 CLEARANCE</span>
+    <!-- 3. Mutants -->
+    <section id="s3" class="reveal">
+      <div class="section-header">
+        <span class="section-num">ARCHIVE 03</span>
+        <h2 class="section-title">변이체 <span class="en">MUTANTS</span></h2>
       </div>
-      <div class="dossier-grid">
-        <div class="photo-frame">
-          <div class="photo-scanline"></div>
-          <div class="photo-hud-top"><span>CAM-03</span><span>HND-03</span></div>
-          <!-- <img class="portrait-img" src="images/leo.jpg" alt="레오나르도 밀러 초상" /> -->
-          <div class="photo-placeholder">
-            <span class="icon">[ + ]</span>
-            <span class="label">PORTRAIT SLOT</span>
-            <span class="hint">이미지 URL 또는 파일 연결</span>
-          </div>
-          <div class="photo-hud-bottom"><span>ROMEO</span><span>ACTIVE</span></div>
+      <p style="color:var(--text-muted); margin-bottom:24px;">
+        오염에 노출되어 신체가 비정상적으로 변형된 인간 및 생명체를 통칭한다. 외형과 능력이 다양하며, 일부는 독성 분비, 특수 기관, 주변 오염 농도 상승, 지능 및 군집 행동을 보인다. 군인들 사이에서는 <strong style="color:#eef3ef;">‘Chokers’</strong>라는 속어로도 불린다.
+      </p>
+      <div class="grid-4">
+        <div class="code-card code-green">
+          <span class="code-label">Code Green</span>
+          <p>일반 위협. 인간을 상회하는 신체 능력 보유.</p>
         </div>
-
-        <div>
-          <div class="char-head">
-            <h2 class="char-name">레오나르도 밀러 (Leonardo Miller)</h2>
-            <span class="char-callsign">로미오 (Romeo)</span>
-          </div>
-          <div class="char-role">정찰 및 경로 확보 (선행 침투·함정 해제·지정사수) · 외곽 암시장 밀수 운반책(Runner) → 징벌적 징집</div>
-
-          <div class="spec-grid">
-            <div class="spec-box"><span class="k">HEIGHT</span><span class="v">189cm</span></div>
-            <div class="spec-box"><span class="k">WEIGHT</span><span class="v">82kg</span></div>
-            <div class="spec-box"><span class="k">CLASSIFICATION</span><span class="v">징벌적 징집</span></div>
-          </div>
-
-          <div class="field-list">
-            <div class="field-block">
-              <span class="field-label">신원 및 편입 경위</span>
-              <p class="field-text">
-                성벽 내외곽을 비공식 루트로 왕래하던 상습 밀수범. 치안 유지국 고위 간부 <span class="redacted">[열람 불가]</span>의 내연녀에게 접근해 고가 보급품을 편취하려다 현행범으로 체포됨. 즉결 처형 또는 외곽 추방 대상이었으나, 미개척 오염 구역의 지형 숙지도와 탁월한 색적·저격 능력이 참작되어 제2선발대 척후병으로 강제 배속됨.
-              </p>
-            </div>
-
-            <div class="field-block">
-              <span class="field-label">작전 행동 양식 및 전술 평가</span>
-              <ul class="eval-list">
-                <li>중장거리 반자동 저격 및 투척 무기를 활용한 선행 초소 무력화에 특화. 변이체 군집의 이동 경로 예측 및 부비트랩 해체 속도가 매우 빠름.</li>
-                <li><strong>군기 위반 기록 (다수):</strong> 작전 대기 중 복장 불량(방독면 임의 탈착 후 용모 단장), 타 부대 여성 요원 및 관리국 여성 연구원 대상 불필요한 사적 접촉 시도 등 경징계 누적 11회.</li>
-                <li><strong>특이점:</strong> 평소 경박하고 불성실한 언행과 달리, 교전 돌입 시 심박수 변화가 거의 없으며 오사율이 극히 낮음. 약자나 비전투원을 엄폐물로 삼는 전술 지시에는 항명할 가능성이 높음.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="smb-note">
-            <span class="tag">특무관리국 감찰 소견</span>
-            “끊임없이 중심부 입성과 세속적 유흥을 입에 담으나, 정밀 심리 프로파일링 결과 만성적인 허무주의 징후가 기저에 깔려 있음(과거 동행자 변이 처분 이력 추정—세부 기록 유실). 여성 레조넌트 배속 시 과도한 친밀감 표시 및 구애 행위가 예상되나, 실질적인 위해나 강압을 가할 성향은 아님. 적정 선에서 제지하되 사기 유지용으로 방치 무방.”
-          </div>
+        <div class="code-card code-yellow">
+          <span class="code-label">Code Yellow</span>
+          <p>심화 변이 및 특수 능력 보유. 소규모 작전팀의 협동 대응 필요.</p>
+        </div>
+        <div class="code-card code-red">
+          <span class="code-label">Code Red</span>
+          <p>일반 무장으로 제압 불가. 다수 팀 또는 중화기 지원 필요.</p>
+        </div>
+        <div class="code-card code-black">
+          <span class="code-label">Code Black</span>
+          <p>극히 드문 최상위 개체. 도시 방어 체계를 위협하는 수준.</p>
         </div>
       </div>
-    </article>
+    </section>
 
-    <!-- [HND-04] Noah Reed -->
-    <article id="hnd04" class="dossier-card">
-      <div class="card-top-bar">
-        <span class="file-id">[HND-04] // NOAH REED</span>
-        <span class="clearance lvl4">LEVEL 4 APPENDIX</span>
+    <!-- 4. Eden & Core -->
+    <section id="s4" class="reveal">
+      <div class="section-header">
+        <span class="section-num">ARCHIVE 04</span>
+        <h2 class="section-title">에덴과 코어 <span class="en">EDEN &amp; CORE</span></h2>
       </div>
-      <div class="dossier-grid">
-        <div class="photo-frame">
-          <div class="photo-scanline"></div>
-          <div class="photo-hud-top"><span>CAM-04</span><span>HND-04</span></div>
-          <!-- <img class="portrait-img" src="images/noah.jpg" alt="노아 리드 초상" /> -->
-          <div class="photo-placeholder">
-            <span class="icon">[ + ]</span>
-            <span class="label">PORTRAIT SLOT</span>
-            <span class="hint">이미지 URL 또는 파일 연결</span>
-          </div>
-          <div class="photo-hud-bottom"><span>PATCH</span><span>ACTIVE</span></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="color:#f0f5f2;">에덴 (Eden)</div>
+          <p>코어와 순환·분배 설비를 통해 내부 대기를 정화·유지하는 재건 도시. 주거, 군사, 연구, 행정 시설을 갖추고 있으나 기반과 사회 구조가 완전히 정착되기 전의 불안정한 초기 상태다. <strong>이 세계에서 생존은 권리라기보다 자격에 가깝다.</strong></p>
         </div>
+        <div class="card">
+          <div class="card-title" style="color:var(--gold);">에덴의 황금사과, 퓨리케이션 코어 (Purification Core)</div>
+          <p>오염을 정화하는 핵심 자원으로, 도시 내부에서는 신성시되어 ‘에덴의 황금사과’ 또는 ‘사과(Apple)’로도 불린다.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px; border-color:var(--border-strong);">
+        <div class="card-title" style="color:var(--gold);">소모성의 인지</div>
+        <p>도시를 지탱하는 코어는 본래 규모가 매우 커서 처음에는 소모되지 않는 줄 알았으나, 시간이 지나며 조금씩 소모되는 자원임이 밝혀졌다. 따라서 외부에 흩어진 코어 조각(추가 자원)을 확보해 비축하는 것이 도시 생존의 핵심 과제가 되었다.</p>
+      </div>
+      <div class="ratio-box" id="ratioBox">
+        <div class="ratio-header">
+          <span style="color:var(--gold);">EDEN INTERNAL · ~20%</span>
+          <span style="color:var(--sage);">OUTSKIRTS · ~80%</span>
+        </div>
+        <div class="ratio-track">
+          <div class="ratio-eden" id="ratioEden"></div>
+          <div class="ratio-outskirts"></div>
+        </div>
+        <p class="ratio-caption">
+          정화된 환경은 에덴의 권력층·특권층이 우선 독점한다. 살아남은 인류 중 에덴 내부 인구는 약 20% 내외로 제한되며, 약 80%에 달하는 대다수의 생존자는 외곽 오염 지대에 방치되어 있다.
+        </p>
+      </div>
+    </section>
 
-        <div>
-          <div class="char-head">
-            <h2 class="char-name">노아 리드 (Noah Reed)</h2>
-            <span class="char-callsign">패치 (Patch)</span>
+    <!-- 5. Politics & Society -->
+    <section id="s5" class="reveal">
+      <div class="section-header">
+        <span class="section-num">ARCHIVE 05</span>
+        <h2 class="section-title">정치와 사회 구조 <span class="en">POLITICS &amp; SOCIETY</span></h2>
+      </div>
+      <p style="color:var(--text-muted); margin-bottom:22px;">
+        무정부 상태에서 결탁한 군부와 기득권층이 코어를 독점하면서 엄격한 계급 체계를 구축했다.
+      </p>
+      <div class="tier-list">
+        <div class="tier-item t1">
+          <div class="tier-name">권력층</div>
+          <div class="tier-desc">코어와 핵심 자원을 통제하는 정치·군사 최고 지도층.</div>
+        </div>
+        <div class="tier-item t2">
+          <div class="tier-name">특권층</div>
+          <div class="tier-desc">군 고위 간부, 정치인, 고위 연구자, 유력 가문.</div>
+        </div>
+        <div class="tier-item t3">
+          <div class="tier-name">일반 시민</div>
+          <div class="tier-desc">에덴 내부에 거주하며 제한된 안전과 자원을 누리는 시민.</div>
+        </div>
+        <div class="tier-item t4">
+          <div class="tier-name">외곽 생존자</div>
+          <div class="tier-desc">에덴 바깥의 오염 지대에서 살아가는 80%의 인류. 방치된 빈민, 반변이체, 밀수·인신매매 브로커 등이 혼재한다.</div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px;">
+        <div class="card-title" style="color:var(--gold);">도시 편입</div>
+        <p>외곽 생존자가 에덴 시민권을 얻어 도시로 편입할 수 있는 공식 루트는 오직 ‘군 입대’로만 엄격히 제한된다. 전투병 및 과학·의학·공학 등 전문 기술직, 그리고 <strong>레조넌트만이 자원할 수 있다.</strong></p>
+      </div>
+    </section>
+
+    <!-- 6. Resonant -->
+    <section id="s6" class="reveal">
+      <div class="section-header">
+        <span class="section-num">ARCHIVE 06</span>
+        <h2 class="section-title">레조넌트 <span class="en">RESONANT</span></h2>
+      </div>
+      <div class="lead-box">
+        <strong>레조넌트(Resonant)</strong>는 코어의 영향으로 후천적 정화 능력을 발현한 인간을 일컫는 공식 명칭이다. 탄광의 카나리아처럼 위험 지대에 데려간다는 의미의 속칭 <span class="canary-accent">카나리아</span>로도 불린다.
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">등록제 및 통제</div>
+          <p>발견 즉시 국가 관리 대상으로 강제 등록되어 철저히 통제받는다. 위치 추적 및 신원 식별 기능이 탑재된 탈착 불가능한 <strong>식별 팔찌</strong>를 상시 착용해야 하며, 개체 수가 극히 희귀한 탓에 외곽 무장 세력이나 인신매매 브로커들의 주요 납치 표적이 되기도 한다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">에덴의 자산과 생체 실험</div>
+          <p>전투 역량은 개인차가 있으나 공식적으로 비전투 특수 인력으로 분류되며, ‘에덴의 자산’으로 취급된다. 정화 능력 사용 시 신체적·정신적 소모가 따른다. 코어와의 반응 원리 규명 및 정화 능력의 인위적 양산·증폭을 목적으로 군부와 연구기관 주도의 생체 연구 및 실험이 활발하게 진행된다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">정화 방식과 공명</div>
+          <p>타인의 오염을 억제하거나 정화하기 위해서는 <strong>직접적인 신체 접촉</strong>이 필수적이다. 정화 효율과 속도는 접촉의 정도, 레조넌트와 정화 대상자의 상태에 따라 크게 달라진다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">군 배속</div>
+          <p>현재(2062년)는 레조넌트의 수가 극히 적어 외부 작전팀당 1명의 레조넌트가 전담 배속된다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Military -->
+    <section id="s7" class="reveal">
+      <div class="section-header">
+        <span class="section-num">ARCHIVE 07</span>
+        <h2 class="section-title">군사 조직과 작전팀 <span class="en">MILITARY &amp; EXPEDITIONARY FORCE</span></h2>
+      </div>
+      <p style="color:var(--text-muted); margin-bottom:20px;">
+        도시 ‘에덴’의 무력 기관인 <strong style="color:#eef3ef;">에덴 방위군(EDF / Eden Defense Force)</strong>은 기존 군부 세력과 기득권 사설 무력이 통합되는 과도기에 있으며, 출신 성분과 임무에 따라 크게 4개 부문으로 나뉜다.
+      </p>
+      <div class="mil-grid">
+        <div class="card">
+          <div class="card-title" style="color:var(--gold);">1) 통합 사령부 <span class="en-inline">High Command</span></div>
+          <p>구시대 군부 장성과 에덴 기득권 위원회가 결탁한 최상위 통수 기구. 코어 정화 출력 배분, 시민권 부여, 레조넌트의 배치 및 통제 권한을 독점한다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">2) 방위사령부 <span class="en-inline">Aegis Division</span></div>
+          <p>도시 내부 안전과 기득권 보호를 전담하는 정규 엘리트 부대. 재난 이전 정규군이나 기득권 경호대 출신이 주축이며, 정식 시민권과 최신 장비, 깨끗한 공기를 우선 보급받는다.</p>
+          <div class="chip-row">
+            <span class="chip">코어 근위대</span>
+            <span class="chip">성벽 수비대</span>
+            <span class="chip">치안 유지국</span>
           </div>
-          <div class="char-role">의무 및 기술 지원 (야전 처치·통신·폭발물·오염 수치 관리) · 민간 의학도 출신 → 외곽 무장 갱단 피랍 기술자 → 군 노획 인력</div>
-
-          <div class="spec-grid">
-            <div class="spec-box"><span class="k">HEIGHT</span><span class="v">185cm</span></div>
-            <div class="spec-box"><span class="k">WEIGHT</span><span class="v">79kg</span></div>
-            <div class="spec-box"><span class="k">CLASSIFICATION</span><span class="v">군 노획 인력</span></div>
-          </div>
-
-          <div class="field-list">
-            <div class="field-block">
-              <span class="field-label">신원 및 편입 경위</span>
-              <p class="field-text">
-                대재난 이전 의과대학 재학 및 아마추어 무선통신 자격 보유. 외곽 무장 세력 <span class="redacted">[블랙 독 잔당]</span> 본거지 소탕 작전 당시, 지하 작업실에서 강제 노역 중이던 대상자를 확보함. 정식 군의관 면허는 없으나 극한 환경에서의 외상 봉합, 수제 폭발물 조합, 구형 통신망 복구 능력이 즉시 전력감으로 평가되어 사면과 함께 편입됨.
-              </p>
-            </div>
-
-            <div class="field-block">
-              <span class="field-label">작전 행동 양식 및 전술 평가</span>
-              <ul class="eval-list">
-                <li>의료 자원이 극도로 제한된 현장에서 최소한의 지혈제와 봉합사만으로 전투 속행 가능한 상태를 만드는 데 능숙함. 환자의 통증 호소에는 냉담하나 처치 속도와 정확도는 정규 군의관을 상회.</li>
-                <li>분대 내 중화제 투여량 관리 및 미아즈마 농도 계측 전담.</li>
-                <li>만성 수면 부족 및 당분(사탕류) 상시 섭취 습관 있음. 전투 의지는 수동적이나 자기 방어용 카빈 사격술은 준수함.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="smb-note classified">
-            <span class="tag">특무관리국 감찰 소견 [기밀 부록 — LEVEL 4 인가자 외 열람 주의]</span>
-            “특무관리국 지침 제14조에 의거, 본 요원에게는 제2원정선발대 배속 레조넌트의 생체 징후, 공명 효율, 이상 행동 여부를 정기 보고할 부가 의무가 부여되어 있음. 단, 최근 리드의 보고서가 지나치게 간략화되고 팀 리더(로스)의 입김이 반영된 흔적이 포착됨. 갱단 억류 시절의 학습된 무력감 탓에 체제에 순응하는 듯 보이나, 분대원들과의 유대가 깊어질 경우 관리국 측 정보원으로서의 기능이 훼손될 우려가 있으니 주기적인 압박 요망.”
+        </div>
+        <div class="card mil-third">
+          <div class="card-title" style="color:#eef3ef;">3) 특무관리국 <span class="en-inline">Special Resonance Bureau</span></div>
+          <p>통합 사령부 직속의 기밀 연구·관리 기관. 군부 소속 과학자와 의료진으로 구성되어 레조넌트의 신병 확보, 생체 데이터 수집, 능력 증폭·양산 실험 및 원정선발대 배치를 통제한다. (원정선발대 내 의무·기술병에게 레조넌트 감시 및 보고 의무를 부여하기도 한다.)</p>
+        </div>
+        <div class="card mil-full" style="border-color:rgba(106,176,138,0.28);">
+          <div class="card-title" style="color:var(--sage);">4) 원정사령부 <span class="en-inline">Expeditionary Corps</span></div>
+          <p>성벽 밖 오염 지대에서 코어 조각(추가 자원) 수색·회수, 탐사, 변이체 토벌을 수행하는 최전선 실전 부대. 내부군 손실을 피하기 위해 외곽 생존자·용병·범죄자·기술자 등을 시민권 보장을 미끼로 징집해 창설했으며, 열악한 보급 속에 소모품 취급을 받는다.</p>
+          <div class="mil-sublist">
+            <div><strong>원정선발대(Pathfinder Teams):</strong> 미개척 오염 지대에 최우선 투입되는 5인 1조 소규모 작전팀. 전투·기술 요원 4인과 레조넌트 1인으로 이루어지며, 극소수의 레조넌트 수에 맞춰 소수 팀만 시범 운용 중이다.</div>
+            <div><strong>제1원정선발대 [Vanguard]:</strong> 에덴 내부 출신이나 군부·기득권층과 연고가 있는 인물이 상대적으로 많으며, 우수한 장비와 지원을 받는 정예 부대.</div>
+            <div><strong>제2원정선발대 [Hound]</strong></div>
+            <div><strong>회수·수송단(Salvage &amp; Logistics):</strong> 선발대가 확보한 안전 경로를 따라 진입해 식량, 연료, 구시대 유물을 도시로 운송하는 후속 부대.</div>
           </div>
         </div>
       </div>
-    </article>
+    </section>
+
+    <!-- 8. The Lustration -->
+    <section id="s8" class="reveal">
+      <div class="section-header">
+        <span class="section-num">ARCHIVE 08</span>
+        <h2 class="section-title">연례 행사 <span class="en">THE LUSTRATION</span></h2>
+      </div>
+      <div class="lustration-banner">
+        <div class="ascension-beam"></div>
+        <span class="lustration-date">EVERY DECEMBER 21 · SINCE 2057</span>
+        <h3>정화제 — The Lustration</h3>
+        <p style="color:var(--text-muted); max-width:740px; margin-bottom:26px;">
+          매년 12월 21일에 열리는 에덴의 연례 행사다. 폐허 속에서 코어가 처음 발견된 날(2057년 12월 21일)이자 도시의 생존을 기념하는 날로, 화려한 기념식 형태로 진행된다.
+        </p>
+        <div class="grid-2" style="position:relative; z-index:1;">
+          <div class="card" style="background:rgba(10, 12, 11, 0.72);">
+            <div class="card-title" style="color:var(--gold);">주요 의식 — 정화 의식</div>
+            <p>레조넌트가 행사 참가자들에게 직접 정화를 베푸는 세례와도 같은 의식이다. 이 의식에서 레조넌트는 얼굴을 가리는 베일과 순백색 의례복을 착용하는 의례를 따른다.</p>
+          </div>
+          <div class="card" style="background:rgba(10, 12, 11, 0.72);">
+            <div class="card-title" style="color:#f4f0e1;">Ascension</div>
+            <p>밤하늘에 빛을 쏘아 올리는 의식으로, 외곽 생존자들에게는 닿을 수 없는 낙원의 상징으로 비친다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    EDF-SMB-2062-H02 · EDEN DEFENSE FORCE &amp; SPECIAL MANAGEMENT BUREAU
+    EDEN ARCHIVE · 2062 EARLY ERA · THE LAST SANCTUARY
   </footer>
 
   <script>
+    // 1. Subtle Miasma & Ash Particle Canvas
     (function () {
       const canvas = document.getElementById('miasma-canvas');
       const ctx = canvas.getContext('2d');
@@ -939,14 +999,14 @@
       }
 
       function initParticles() {
-        const count = Math.min(60, Math.floor((w * h) / 24000));
+        const count = Math.min(70, Math.floor((w * h) / 22000));
         particles = Array.from({ length: count }, () => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 1.6 + 0.4,
-          vx: (Math.random() - 0.5) * 0.22,
-          vy: -(Math.random() * 0.24 + 0.05),
-          alpha: Math.random() * 0.4 + 0.1,
+          r: Math.random() * 1.8 + 0.4,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -(Math.random() * 0.28 + 0.06),
+          alpha: Math.random() * 0.45 + 0.12,
           isGold: Math.random() < 0.22
         }));
       }
@@ -956,9 +1016,13 @@
         for (const p of particles) {
           p.x += p.vx;
           p.y += p.vy;
-          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.y < -10) {
+            p.y = h + 10;
+            p.x = Math.random() * w;
+          }
           if (p.x < -10) p.x = w + 10;
           if (p.x > w + 10) p.x = -10;
+
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fillStyle = p.isGold
@@ -969,16 +1033,79 @@
         requestAnimationFrame(draw);
       }
 
-      window.addEventListener('resize', () => { resize(); initParticles(); });
-      resize(); initParticles(); draw();
+      window.addEventListener('resize', () => {
+        resize();
+        initParticles();
+      });
+
+      resize();
+      initParticles();
+      draw();
     })();
 
+    // 2. Scroll Progress Bar
     const progressBar = document.getElementById('progressBar');
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = pct + '%';
     });
+
+    // 3. Scroll Reveal & Animated Population Bar
+    const reveals = document.querySelectorAll('.reveal');
+    const ratioEden = document.getElementById('ratioEden');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            if (entry.target.id === 's4' && ratioEden) {
+              setTimeout(() => {
+                ratioEden.style.width = '20%';
+              }, 250);
+            }
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+
+    reveals.forEach((el) => observer.observe(el));
+
+    function revealVisible() {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      reveals.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.95) {
+          el.classList.add('visible');
+          if (el.id === 's4' && ratioEden) {
+            ratioEden.style.width = '20%';
+          }
+        }
+      });
+    }
+    window.addEventListener('scroll', revealVisible, { passive: true });
+    setTimeout(revealVisible, 300);
+
+    // 4. Nav Scroll-Spy
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+            });
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+
+    document.querySelectorAll('section[id]').forEach((sec) => sectionObserver.observe(sec));
   </script>
 </body>
 </html>
