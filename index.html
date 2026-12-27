@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDEN — The Last Sanctuary (2062)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Syncopate:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050505;--panel:#0b0b0b;--line:#ffffff1a;--bone:#ecebe8;--txt:#b9b8b3;--dim:#7f7f7b;--glow:#ffffff40;--disp:"Syncopate","IBM Plex Sans KR",sans-serif;--num:"Big Shoulders Display","IBM Plex Sans KR",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font:300 16px/1.9 "IBM Plex Sans KR",sans-serif;word-break:keep-all;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at 50% 40%,transparent 45%,#000000b0)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+.ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.mono{font:400 11px "Space Mono",monospace;letter-spacing:.14em;color:var(--dim)}
+.no{font:400 11px "Space Mono",monospace;letter-spacing:.3em;color:var(--dim)}
+h2{font:700 clamp(26px,4vw,40px)/1.3 "IBM Plex Sans KR",sans-serif;letter-spacing:-.01em;margin:10px 0 16px}
+h2 small{display:block;font:400 11px var(--disp);letter-spacing:.38em;color:var(--dim);margin-top:10px;text-transform:uppercase}
+h3{font:500 17px/1.5 "IBM Plex Sans KR",sans-serif}
+h3 small{font:400 11px "Space Mono",monospace;color:var(--dim);margin-left:8px;letter-spacing:.06em}
+b{color:#fff;font-weight:500}
+p{color:var(--txt);font-size:15px}
+section{padding:110px 0 0;position:relative}
+section:not(.finale)::before{content:"";position:absolute;top:50px;right:-140px;width:460px;aspect-ratio:2/1;border:1px solid #ffffff14;border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+section:nth-of-type(even):not(.finale)::before{right:auto;left:-140px}
+.lead{max-width:700px}
+
+/* HERO */
+.hero{--g:34%;position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:84px 24px 44px;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 72% 58%,#1e1e1e,var(--ink) 72%)}
+.hero>*{position:relative;z-index:3}
+.hero .stage{position:absolute;right:3vw;bottom:var(--g);width:min(88vw,860px);height:auto;z-index:1}
+.hero .ground{position:absolute;left:0;right:0;bottom:var(--g);height:1px;background:linear-gradient(90deg,transparent,#ffffffa0 25%,#ffffffa0 75%,transparent);z-index:2}
+.hero .under{position:absolute;left:0;right:0;bottom:0;height:var(--g);background:linear-gradient(#0c0c0c,#020202);z-index:1}
+.hero .fog{position:absolute;inset:0 -30%;z-index:2;pointer-events:none;background:radial-gradient(ellipse 34% 16% at 22% 64%,#ffffff1c,transparent),radial-gradient(ellipse 40% 12% at 60% 70%,#ffffff12,transparent),radial-gradient(ellipse 30% 10% at 88% 66%,#ffffff14,transparent);animation:drift 30s ease-in-out infinite alternate}
+.hero .top{display:flex;justify-content:space-between}
+.hero .bot{margin-top:auto}
+.hero .sub{font:400 clamp(10px,1.4vw,12px) var(--disp);letter-spacing:.5em;color:var(--dim)}
+.title{font:900 clamp(120px,25vw,330px)/.78 var(--num);letter-spacing:-.01em;margin:14px 0 22px -.04em;background:linear-gradient(#fff 25%,#6f6f6b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 50px #ffffff26)}
+.hero .bot p{max-width:470px;font-size:clamp(14px,1.7vw,16px);line-height:1.95;color:var(--txt);font-weight:300}
+.vert{position:absolute;right:24px;top:50%;writing-mode:vertical-rl}
+.rot{transform-box:fill-box;transform-origin:center;animation:spin 80s linear infinite}
+.rot.rev{animation-duration:130s;animation-direction:reverse}
+.pulse{animation:breathe 5s ease-in-out infinite}
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,44px);background:#050505b8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:90}
+.nav .brand{font:700 12px var(--disp);letter-spacing:.3em;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.nav .brand i{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;animation:breathe 3s ease-in-out infinite}
+.nav ul{display:flex;gap:22px;list-style:none;overflow-x:auto;scrollbar-width:none;margin-left:24px}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.l{font:400 11px "Space Mono",monospace;letter-spacing:.12em;color:var(--dim);text-decoration:none;white-space:nowrap;padding:6px 0;border-bottom:1px solid transparent;transition:.25s}
+.nav a.l:hover,.nav a.l.on,.nav a.l:focus-visible{color:#fff;border-color:#fff;outline:0}
+.bar{position:fixed;top:0;left:0;height:2px;width:0;background:#fff;box-shadow:0 0 10px #fff;z-index:95}
+section{scroll-margin-top:72px}
+.ticker{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--dim);font:400 11px/38px "Space Mono","IBM Plex Sans KR",monospace;letter-spacing:.14em}
+.ticker div{display:inline-block;padding-left:100%;animation:tick 45s linear infinite}
+
+/* PANELS */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px;border:1px solid var(--line)}
+.grid3.two{grid-template-columns:repeat(2,1fr)}
+.grid3>div{padding:30px 26px;background:#0b0b0bd9;border-right:1px solid var(--line)}
+.grid3>div:last-child{border:0}
+.grid3 .ic{width:38px;height:38px;margin-bottom:16px;color:#fff;filter:drop-shadow(0 0 8px var(--glow))}
+.grid3 p{margin-top:8px}
+
+/* TIMELINE */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--line)}
+.tl>div{position:relative;padding:36px 18px 0 0}
+.tl>div::before{content:"";position:absolute;top:3px;left:0;width:13px;height:13px;border-radius:50%;background:var(--ink);border:1px solid var(--dim)}
+.tl>div:last-child::before{background:#fff;border-color:#fff;box-shadow:0 0 20px #fff}
+.tl strong{display:block;font:900 44px/1 var(--num);letter-spacing:.02em}
+.tl em{display:block;font:400 12px/1.5 "IBM Plex Sans KR";color:var(--dim);font-style:normal;margin:6px 0 10px}
+.tl p{font-size:14px;line-height:1.8}
+
+/* SPLIT */
+.split{display:flex;margin-top:34px;min-height:230px}
+.split>div{padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.split .in{flex:1;background:linear-gradient(#f4f3f0,#c9c8c3);color:var(--ink)}
+.split .out{flex:4;background:repeating-linear-gradient(135deg,#131313 0 10px,#0b0b0b 10px 20px);border:1px solid var(--line)}
+.num{font:900 clamp(56px,11vw,130px)/.9 var(--num)}
+.split .out .num{color:#2a2a2a}
+.split .l{font:400 10px "Space Mono",monospace;letter-spacing:.2em}
+.note{margin-top:18px;max-width:760px}
+
+/* TIERS */
+.tiers{margin-top:28px}
+.tier{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:16px 22px;background:var(--panel);border-left:2px solid var(--c);margin-top:8px}
+.tier strong{color:var(--bone);font-weight:500}
+.callout{margin-top:24px;padding:24px 28px;border:1px solid #ffffff30;background:linear-gradient(135deg,#ffffff0d,var(--panel))}
+.callout h3{margin-bottom:6px}
+
+/* RESONANT */
+.res{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.res .artwrap{position:sticky;top:80px}
+.res .art{aspect-ratio:1;border:1px solid var(--line);background:radial-gradient(circle at 50% 100%,#2a2a2a,var(--panel) 70%);position:relative;overflow:hidden}
+.res .art svg{position:absolute;inset:0;width:100%;height:100%}
+.art .draw{z-index:0}.art.ph .draw{opacity:0}
+.art .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(1);z-index:0}
+.art::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle,transparent 45%,#050505d0),linear-gradient(transparent 62%,#050505b0)}
+.art .scan{position:absolute;left:0;right:0;top:0;height:2px;z-index:2;background:linear-gradient(90deg,transparent,#ffffff90,transparent);animation:scan 7s linear infinite}
+.art .lines{z-index:2}
+.lines path{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:1;vector-effect:non-scaling-stroke}
+.art .dot{position:absolute;width:10px;height:10px;border:1px solid #fff;border-radius:50%;transform:translate(-50%,-50%);z-index:3;box-shadow:0 0 10px #fff}
+.art .dot::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#fff;animation:breathe 2.4s ease-in-out infinite}
+.cl{position:absolute;width:30%;padding:6px 8px;border:1px solid #ffffff59;background:#050505b8;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:3}
+.cl b{display:block;font:700 9px "Space Mono",monospace;letter-spacing:.14em;color:#fff}
+.cl span{display:block;font:400 8px/1.5 "Space Mono",monospace;letter-spacing:.08em;color:var(--dim);margin-top:2px}
+.c1{left:4%;top:10%}.c2{right:4%;top:22%}.c3{left:4%;bottom:16%}.c4{right:4%;bottom:8%}
+.cb{position:absolute;width:14px;height:14px;z-index:3;border:0 solid #ffffffa0}
+.cb.a{left:8px;top:8px;border-width:1px 0 0 1px}.cb.b{right:8px;top:8px;border-width:1px 1px 0 0}.cb.c{left:8px;bottom:8px;border-width:0 0 1px 1px}.cb.d{right:8px;bottom:8px;border-width:0 1px 1px 0}
+.credit{display:none;margin-top:8px;font:400 9px "Space Mono",monospace;letter-spacing:.12em;color:var(--dim)}
+.artwrap:has(.ph) .credit{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chips span{border:1px solid #ffffff55;color:var(--bone);padding:1px 14px;border-radius:99px;font-size:13px}
+.res ul{list-style:none}
+.res li{padding:16px 0;border-top:1px solid var(--line);font-size:15px;color:var(--txt)}
+.res li h3{color:var(--bone);margin-bottom:4px}
+
+/* THREAT */
+.row{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row strong{font:700 13px/1.3 var(--disp);letter-spacing:.08em;color:var(--c)}
+.meter{height:3px;background:#ffffff14;margin-bottom:10px}
+.meter i{display:block;height:100%;background:var(--c);box-shadow:0 0 14px var(--c)}
+
+/* ARMY */
+.army{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:34px;background:var(--line);border:1px solid var(--line)}
+.army>div{background:var(--panel);padding:28px 26px}
+.army .ic{color:#fff;margin-bottom:12px}
+.army p{margin-top:6px}
+.army .wide{grid-column:1/-1}
+.army .hl{border-left:2px solid #fff}
+.sub-list{margin-top:16px;border-left:1px solid var(--line);padding-left:16px}
+.sub-list div{font-size:14px;color:var(--txt);margin-top:10px}
+.badge{display:inline-block;margin-left:8px;padding:1px 12px;font-size:12px;color:var(--bone);border:1px solid #ffffff70;text-decoration:none;transition:.25s}
+.badge:hover,.badge:focus-visible{background:#fff;color:var(--ink);outline:0}
+
+/* FINALE */
+.finale{margin-top:120px;padding:150px 24px 100px;overflow:hidden;background:linear-gradient(#050505,#161616 95%)}
+.finale .halo{position:absolute;left:50%;top:50px;width:min(90vw,860px);aspect-ratio:2/1;transform:translateX(-50%);border-radius:999px 999px 0 0;background:linear-gradient(to top,#ffffff40,transparent 85%);filter:blur(2px);animation:breathe 8s ease-in-out infinite}
+.finale i{position:absolute;top:0;width:1px;height:58%;background:linear-gradient(transparent,#fff);box-shadow:0 0 18px #fff;animation:beam 6s ease-in-out infinite}
+.finale .in{position:relative;max-width:1040px;margin:0 auto}
+.finale .mid{text-align:center}.finale .mid .lead{margin:0 auto}
+.finale .date{font:900 clamp(100px,24vw,280px)/.85 var(--num);letter-spacing:.02em;text-shadow:0 0 70px #ffffff50;margin:14px 0 10px}
+footer{padding:40px 24px 60px;text-align:center;border-top:1px solid var(--line)}
+
+@keyframes breathe{50%{opacity:.6}}
+@keyframes scan{to{top:100%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{to{transform:translateX(12%)}}
+@keyframes tick{to{transform:translateX(-100%)}}
+@keyframes beam{0%,100%{opacity:.06}50%{opacity:.75}}
+@media(max-width:720px){
+ .grid3,.grid3.two,.res,.army{grid-template-columns:1fr}.grid3>div{border-right:0;border-bottom:1px solid var(--line)}
+ .tl{grid-template-columns:1fr 1fr;row-gap:34px}.tl::before{display:none}
+ .vert{display:none}.row,.tier{grid-template-columns:1fr;gap:6px}.res .artwrap{position:static}
+ section{padding-top:80px}section:not(.finale)::before{display:none}.hero{--g:44%}.hero .stage{width:135vw;right:-22vw}.title{font-size:30vw}.nav .brand{font-size:10px;letter-spacing:.2em}.nav ul{gap:16px;margin-left:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<nav class="nav">
+ <a class="brand" href="#top"><i></i>EDEN 2062</a>
+ <ul id="navLinks">
+  <li><a class="l" href="#s1">01 TIMELINE</a></li><li><a class="l" href="#s2">02 MIASMA</a></li><li><a class="l" href="#s3">03 MUTANTS</a></li><li><a class="l" href="#s4">04 CORE</a></li><li><a class="l" href="#s5">05 SOCIETY</a></li><li><a class="l" href="#s6">06 RESONANT</a></li><li><a class="l" href="#s7">07 EDF</a></li><li><a class="l" href="#s8">08 LUSTRATION</a></li>
+ </ul>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-mask" viewBox="0 0 24 24"><path d="M5 11c0-5 3-8 7-8s7 3 7 8"/><circle cx="8" cy="15" r="4"/><circle cx="16" cy="15" r="4"/><path d="M12 12v6"/></symbol>
+ <symbol id="i-core" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></symbol>
+ <symbol id="i-wall" viewBox="0 0 24 24"><path d="M3 21V8l3 2 3-2 3 2 3-2 3 2 3-2v13zM9 21v-6h6v6"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></symbol>
+ <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-8 1 2 2 2 3-4z"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+
+<header class="hero" id="top">
+ <div class="under"></div>
+ <svg class="stage" viewBox="0 0 800 400" aria-hidden="true">
+  <defs>
+   <radialGradient id="in" cx="50%" cy="100%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+   <radialGradient id="cg"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path d="M100 400A300 300 0 0 1 700 400Z" fill="url(#in)"/>
+  <path d="M100 400A300 300 0 0 1 700 400" fill="none" stroke="#ecebe8" stroke-width="1.6"/>
+  <path d="M122 400A278 278 0 0 1 678 400" fill="none" stroke="#fff" stroke-opacity=".22"/>
+  <path d="M142 400A258 258 0 0 1 658 400" fill="none" stroke="#fff" stroke-opacity=".12" stroke-dasharray="2 6"/>
+  <circle class="pulse" cx="400" cy="318" r="100" fill="url(#cg)"/>
+  <circle class="rot" cx="400" cy="318" r="30" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" stroke-dasharray="2 7"/>
+  <circle class="rot rev" cx="400" cy="318" r="58" fill="none" stroke="#fff" stroke-opacity=".32" stroke-dasharray="26 8 2 8"/>
+  <circle class="rot" cx="400" cy="318" r="94" fill="none" stroke="#fff" stroke-opacity=".14" stroke-dasharray="1 5"/>
+  <circle cx="400" cy="318" r="4" fill="#fff"/>
+ </svg>
+ <div class="ground"></div><div class="fog"></div>
+ <div class="top"><span class="mono">WORLD ARCHIVE</span><span class="mono">EARLY ERA, 2062</span></div>
+ <span class="mono vert">PURIFICATION CORE</span>
+ <div class="bot">
+  <div class="sub">THE LAST SANCTUARY</div>
+  <h1 class="title">EDEN</h1>
+  <p>2062.<br>대재난으로부터 8년, 폐허 속에 세워진 방벽 도시 에덴 건립 후 5년.<br>인류의 숨 쉴 권리는 오로지 낙원이 독점한다.</p>
+ </div>
+</header>
+
+<div class="ticker"><div>SEC-09 ADVISORY · RESONANT ASSET TRACKING ACTIVE · BRACELET TAMPERING = TERMINATION · GAS MASK SEAL REQUIRED · CORE OUTPUT DECLINING &nbsp;·&nbsp; SEC-09 ADVISORY · RESONANT ASSET TRACKING ACTIVE · BRACELET TAMPERING = TERMINATION · GAS MASK SEAL REQUIRED · CORE OUTPUT DECLINING</div></div>
+
+<main class="wrap">
+
+<section id="s1">
+ <span class="no">ARCHIVE 01</span>
+ <h2>세계관 개요 및 연대기<small>World Overview &amp; Timeline</small></h2>
+ <div class="tl">
+  <div><strong>2050</strong><em>초반 — 1차 위기</em><p>극단적인 지구온난화로 해수면 상승, 식량난, 이상기후가 심화되며 기존 국제 질서가 흔들리기 시작했다.</p></div>
+  <div><strong>2054</strong><em>대재난 발생</em><p>온난화를 해결하기 위해 강행한 인류의 범지구적 기후 제어 프로젝트가 치명적인 실패를 일으키며 대기 전체가 유해 물질로 오염되었다. 이후 변이체의 출현과 환경 악화로 인류의 대부분이 소멸하고 기존 국가 체계는 완전히 붕괴했다.</p></div>
+  <div><strong>2057</strong><em>에덴 건립</em><p>폐허 속에서 오염을 정화하는 거대 ‘코어’가 발견되었고, 살아남은 군부와 기득권층이 결탁해 코어를 중심으로 방벽과 정화 설비를 세우며 폐쇄 도시 <b>에덴(Eden)</b>의 기틀을 잡았다.</p></div>
+  <div><strong>2062</strong><em>현재</em><p>대재난으로부터 8년, 에덴 건립으로부터 5년이 흐른 과도기다. 외부에서 생활하는 인간은 반드시 방독면과 보호 장비에 의존해야 하며, 에덴은 인류의 마지막 낙원이자 소수의 권력층이 생존 자원을 독점하는 도시로 자리 잡았다.</p></div>
+ </div>
+</section>
+
+<section id="s2">
+ <span class="no">ARCHIVE 02</span>
+ <h2>재난과 오염<small>The Contamination</small></h2>
+ <p class="lead">대기 중 유해 입자(오염 대기, 공식 명칭: <b>미아즈마 / Miasma</b>)에 장기간 노출되면 체내에 오염이 축적되어 신체가 변이한다.</p>
+ <div class="grid3 two">
+  <div><svg class="ic"><use href="#i-mask"/></svg><h3>오염 경로</h3><p>오염된 대기 흡입, 변이체의 체액·조직 접촉.</p></div>
+  <div><svg class="ic"><use href="#i-core"/></svg><h3>진행 양상</h3><p>초기 호흡기·신체 이상 증상으로 시작해 한계를 넘으면 지성과 자아를 상실한 ‘변이체’가 된다. 진행 속도는 노출량, 개인 저항력, 정화 여부에 따라 차이를 보인다.</p></div>
+ </div>
+</section>
+
+<section id="s3">
+ <span class="no">ARCHIVE 03</span>
+ <h2>변이체<small>Mutants</small></h2>
+ <p class="lead">오염에 노출되어 신체가 비정상적으로 변형된 인간 및 생명체를 통칭한다. 외형과 능력이 다양하며, 일부는 독성 분비, 특수 기관, 주변 오염 농도 상승, 지능 및 군집 행동을 보인다. 군인들 사이에서는 <b>‘Chokers’</b>라는 속어로도 불린다.</p>
+ <div style="margin-top:34px">
+  <div class="row" style="--c:#8a8a86"><strong>Code Green</strong><div><div class="meter"><i style="width:25%"></i></div><p>일반 위협. 인간을 상회하는 신체 능력 보유.</p></div></div>
+  <div class="row" style="--c:#b3b2ad"><strong>Code Yellow</strong><div><div class="meter"><i style="width:50%"></i></div><p>심화 변이 및 특수 능력 보유. 소규모 작전팀의 협동 대응 필요.</p></div></div>
+  <div class="row" style="--c:#dcdbd6"><strong>Code Red</strong><div><div class="meter"><i style="width:75%"></i></div><p>일반 무장으로 제압 불가. 다수 팀 또는 중화기 지원 필요.</p></div></div>
+  <div class="row" style="--c:#fff"><strong>Code Black</strong><div><div class="meter"><i style="width:100%"></i></div><p>극히 드문 최상위 개체. 도시 방어 체계를 위협하는 수준.</p></div></div>
+ </div>
+</section>
+
+<section id="s4">
+ <span class="no">ARCHIVE 04</span>
+ <h2>에덴과 코어<small>Eden &amp; Core</small></h2>
+ <div class="grid3">
+  <div><svg class="ic"><use href="#i-wall"/></svg><h3>에덴 (Eden)</h3><p>코어와 순환·분배 설비를 통해 내부 대기를 정화·유지하는 재건 도시. 주거, 군사, 연구, 행정 시설을 갖추고 있으나 기반과 사회 구조가 완전히 정착되기 전의 불안정한 초기 상태다. <b>이 세계에서 생존은 권리라기보다 자격에 가깝다.</b></p></div>
+  <div><svg class="ic"><use href="#i-core"/></svg><h3>에덴의 황금사과, 퓨리케이션 코어 (Purification Core)</h3><p>오염을 정화하는 핵심 자원으로, 도시 내부에서는 신성시되어 ‘에덴의 황금사과’ 또는 ‘사과(Apple)’로도 불린다.</p></div>
+  <div><svg class="ic"><use href="#i-flame"/></svg><h3>소모성의 인지</h3><p>도시를 지탱하는 코어는 본래 규모가 매우 커서 처음에는 소모되지 않는 줄 알았으나, 시간이 지나며 조금씩 소모되는 자원임이 밝혀졌다. 따라서 외부에 흩어진 코어 조각(추가 자원)을 확보해 비축하는 것이 도시 생존의 핵심 과제가 되었다.</p></div>
+ </div>
+ <div class="split">
+  <div class="in"><span class="num">20%</span><span class="l">EDEN INTERNAL</span></div>
+  <div class="out"><span class="num">80%</span><span class="l" style="color:var(--dim)">OUTSKIRTS</span></div>
+ </div>
+ <p class="note">정화된 환경은 에덴의 권력층·특권층이 우선 독점한다. 살아남은 인류 중 에덴 내부 인구는 약 20% 내외로 제한되며, 약 80%에 달하는 대다수의 생존자는 외곽 오염 지대에 방치되어 있다.</p>
+</section>
+
+<section id="s5">
+ <span class="no">ARCHIVE 05</span>
+ <h2>정치와 사회 구조<small>Politics &amp; Society</small></h2>
+ <p class="lead">무정부 상태에서 결탁한 군부와 기득권층이 코어를 독점하면서 엄격한 계급 체계를 구축했다.</p>
+ <div class="tiers">
+  <div class="tier" style="--c:#fff"><strong>권력층</strong><p>코어와 핵심 자원을 통제하는 정치·군사 최고 지도층.</p></div>
+  <div class="tier" style="--c:#bdbcb7"><strong>특권층</strong><p>군 고위 간부, 정치인, 고위 연구자, 유력 가문.</p></div>
+  <div class="tier" style="--c:#7a7a76"><strong>일반 시민</strong><p>에덴 내부에 거주하며 제한된 안전과 자원을 누리는 시민.</p></div>
+  <div class="tier" style="--c:#3a3a38"><strong>외곽 생존자</strong><p>에덴 바깥의 오염 지대에서 살아가는 80%의 인류. 방치된 빈민, 반변이체, 밀수·인신매매 브로커 등이 혼재한다.</p></div>
+ </div>
+ <div class="callout"><h3>도시 편입</h3><p>외곽 생존자가 에덴 시민권을 얻어 도시로 편입할 수 있는 공식 루트는 오직 ‘군 입대’로만 엄격히 제한된다. 전투병 및 과학·의학·공학 등 전문 기술직, 그리고 <b>레조넌트만이 자원할 수 있다.</b></p></div>
+</section>
+
+<section id="s6">
+ <span class="no">ARCHIVE 06</span>
+ <div class="res">
+  <div class="artwrap">
+   <div class="art">
+    <svg class="draw" viewBox="0 0 400 400">
+    <defs>
+     <radialGradient id="bg" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+     <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f3f0"/><stop offset="1" stop-color="#85857f"/></linearGradient>
+     <linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5c5c59"/><stop offset="1" stop-color="#262625"/></linearGradient>
+    </defs>
+    <circle cx="200" cy="215" r="175" fill="url(#bg)"/>
+    <circle cx="200" cy="215" r="150" fill="none" stroke="#fff" stroke-opacity=".12"/>
+    <circle cx="200" cy="215" r="186" fill="none" stroke="#fff" stroke-opacity=".1" stroke-dasharray="2 8"/>
+    <path d="M268 238L374 300L362 323L252 272Z" fill="url(#wg)"/>
+    <ellipse cx="205" cy="222" rx="98" ry="74" transform="rotate(14 205 222)" fill="url(#bd)"/>
+    <circle cx="138" cy="170" r="46" fill="url(#bd)"/>
+    <path d="M98 163L66 177L99 187Z" fill="#d8d7d2" stroke="#fff" stroke-opacity=".4"/>
+    <path d="M66 177L99 187" stroke="#444" stroke-width="1"/>
+    <path d="M175 205C225 185 290 210 318 262C262 285 195 268 170 232Z" fill="url(#wg)" stroke="#fff" stroke-opacity=".25"/>
+    <path d="M200 222C235 215 270 232 292 258M190 238C225 240 255 252 275 268" stroke="#fff" stroke-opacity=".22" fill="none"/>
+    <circle cx="123" cy="162" r="6" fill="#050505"/><circle cx="121" cy="160" r="1.8" fill="#fff"/>
+    <path d="M196 292L194 330M232 286L236 330" stroke="#bdbcb7" stroke-width="3" stroke-linecap="round"/>
+    <path d="M110 332H320" stroke="#7b7b77" stroke-width="3" stroke-linecap="round"/>
+    <rect x="190" y="306" width="10" height="8" rx="1" fill="#fff"><animate attributeName="opacity" values="1;.25;1" dur="2.4s" repeatCount="indefinite"/></rect>
+   </svg>
+    <img class="photo" src="https://217-hub.github.io/eden-archive/images/canary.jpg" alt="" loading="lazy" onload="this.parentNode.classList.add('ph')" onerror="this.remove()">
+    <div class="scan"></div>
+    <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+     <path d="M34 15H40L49 52"/><path d="M66 27H62L58.5 56.5"/><path d="M34 78H30L31 63"/><path d="M66 86H58L51 71"/>
+    </svg>
+    <span class="dot" style="left:49%;top:53%"></span><span class="dot" style="left:58%;top:57%"></span><span class="dot" style="left:31%;top:62%"></span><span class="dot" style="left:51%;top:71%"></span>
+    <div class="cl c1"><b>CANARY</b><span>COAL MINE EARLY WARNING</span></div>
+    <div class="cl c2"><b>PURIFICATION</b><span>DIRECT CONTACT REQUIRED</span></div>
+    <div class="cl c3"><b>ASSET OF EDEN</b><span>NON-COMBAT / REGISTERED</span></div>
+    <div class="cl c4"><b>ID BRACELET</b><span>TRACKING · NON-REMOVABLE</span></div>
+    <i class="cb a"></i><i class="cb b"></i><i class="cb c"></i><i class="cb d"></i>
+   </div>
+   <p class="credit">PHOTO · MATT L / UNSPLASH</p>
+  </div>
+  <div>
+   <h2>레조넌트<small>Resonant</small></h2>
+   <p><b>레조넌트(Resonant)</b>는 코어의 영향으로 후천적 정화 능력을 발현한 인간을 일컫는 공식 명칭이다. 탄광의 카나리아처럼 위험 지대에 데려간다는 의미의 속칭 <b>카나리아</b>로도 불린다.</p>
+   <div class="chips"><span>카나리아</span></div>
+   <ul>
+    <li><h3>등록제 및 통제</h3>발견 즉시 국가 관리 대상으로 강제 등록되어 철저히 통제받는다. 위치 추적 및 신원 식별 기능이 탑재된 탈착 불가능한 <b>식별 팔찌</b>를 상시 착용해야 하며, 개체 수가 극히 희귀한 탓에 외곽 무장 세력이나 인신매매 브로커들의 주요 납치 표적이 되기도 한다.</li>
+    <li><h3>에덴의 자산과 생체 실험</h3>전투 역량은 개인차가 있으나 공식적으로 비전투 특수 인력으로 분류되며, ‘에덴의 자산’으로 취급된다. 정화 능력 사용 시 신체적·정신적 소모가 따른다. 코어와의 반응 원리 규명 및 정화 능력의 인위적 양산·증폭을 목적으로 군부와 연구기관 주도의 생체 연구 및 실험이 활발하게 진행된다.</li>
+    <li><h3>정화 방식과 공명</h3>타인의 오염을 억제하거나 정화하기 위해서는 <b>직접적인 신체 접촉</b>이 필수적이다. 정화 효율과 속도는 접촉의 정도, 레조넌트와 정화 대상자의 상태에 따라 크게 달라진다.</li>
+    <li><h3>군 배속</h3>현재(2062년)는 레조넌트의 수가 극히 적어 외부 작전팀당 1명의 레조넌트가 전담 배속된다.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="s7">
+ <span class="no">ARCHIVE 07</span>
+ <h2>군사 조직과 작전팀<small>Military &amp; Expeditionary Force</small></h2>
+ <p class="lead">도시 ‘에덴’의 무력 기관인 <b>에덴 방위군(EDF / Eden Defense Force)</b>은 기존 군부 세력과 기득권 사설 무력이 통합되는 과도기에 있으며, 출신 성분과 임무에 따라 크게 4개 부문으로 나뉜다.</p>
+ <div class="army">
+  <div><svg class="ic"><use href="#i-star"/></svg><h3>1) 통합 사령부<small>High Command</small></h3><p>구시대 군부 장성과 에덴 기득권 위원회가 결탁한 최상위 통수 기구. 코어 정화 출력 배분, 시민권 부여, 레조넌트의 배치 및 통제 권한을 독점한다.</p></div>
+  <div><svg class="ic"><use href="#i-wall"/></svg><h3>2) 방위사령부<small>Aegis Division</small></h3><p>도시 내부 안전과 기득권 보호를 전담하는 정규 엘리트 부대. 재난 이전 정규군이나 기득권 경호대 출신이 주축이며, 정식 시민권과 최신 장비, 깨끗한 공기를 우선 보급받는다.</p><div class="chips"><span>코어 근위대</span><span>성벽 수비대</span><span>치안 유지국</span></div></div>
+  <div class="wide"><svg class="ic"><use href="#i-eye"/></svg><h3>3) 특무관리국<small>Special Resonance Bureau</small></h3><p>통합 사령부 직속의 기밀 연구·관리 기관. 군부 소속 과학자와 의료진으로 구성되어 레조넌트의 신병 확보, 생체 데이터 수집, 능력 증폭·양산 실험 및 원정선발대 배치를 통제한다. (원정선발대 내 의무·기술병에게 레조넌트 감시 및 보고 의무를 부여하기도 한다.)</p></div>
+  <div class="wide hl"><svg class="ic"><use href="#i-flame"/></svg><h3>4) 원정사령부<small>Expeditionary Corps</small></h3><p>성벽 밖 오염 지대에서 코어 조각(추가 자원) 수색·회수, 탐사, 변이체 토벌을 수행하는 최전선 실전 부대. 내부군 손실을 피하기 위해 외곽 생존자·용병·범죄자·기술자 등을 시민권 보장을 미끼로 징집해 창설했으며, 열악한 보급 속에 소모품 취급을 받는다.</p>
+   <div class="sub-list">
+    <div><b>원정선발대(Pathfinder Teams):</b> 미개척 오염 지대에 최우선 투입되는 5인 1조 소규모 작전팀. 전투·기술 요원 4인과 레조넌트 1인으로 이루어지며, 극소수의 레조넌트 수에 맞춰 소수 팀만 시범 운용 중이다.</div>
+    <div><b>제1원정선발대 [Vanguard]:</b> 에덴 내부 출신이나 군부·기득권층과 연고가 있는 인물이 상대적으로 많으며, 우수한 장비와 지원을 받는 정예 부대.</div>
+    <div><b>제2원정선발대 [Hound]:</b><a href="https://217-hub.github.io/eden-archive/eden_hound_dossier" class="badge">[ 파일 열람 ]</a></div>
+    <div><b>회수·수송단(Salvage &amp; Logistics):</b> 선발대가 확보한 안전 경로를 따라 진입해 식량, 연료, 구시대 유물을 도시로 운송하는 후속 부대.</div>
+   </div></div>
+ </div>
+</section>
+
+</main>
+
+<section id="s8" class="finale">
+ <div class="halo"></div>
+ <i style="left:14%"></i><i style="left:50%;animation-delay:2s"></i><i style="left:86%;animation-delay:4s"></i>
+ <div class="in">
+  <span class="no">ARCHIVE 08</span>
+  <h2>연례 행사<small>The Lustration</small></h2>
+  <div class="mid"><span class="mono">EVERY DECEMBER 21 · SINCE 2057</span>
+  <div class="date">12.21</div>
+  <h3 style="font-size:clamp(20px,3vw,28px);font-weight:700;margin:6px 0 14px">정화제 — The Lustration</h3>
+  <p class="lead">매년 12월 21일에 열리는 에덴의 연례 행사다. 폐허 속에서 코어가 처음 발견된 날(2057년 12월 21일)이자 도시의 생존을 기념하는 날로, 화려한 기념식 형태로 진행된다.</p></div>
+  <div class="grid3 two">
+   <div><h3>주요 의식 — 정화 의식</h3><p style="margin-top:8px">레조넌트가 행사 참가자들에게 직접 정화를 베푸는 세례와도 같은 의식이다. 이 의식에서 레조넌트는 얼굴을 가리는 베일과 순백색 의례복을 착용하는 의례를 따른다.</p></div>
+   <div><h3>Ascension</h3><p style="margin-top:8px">밤하늘에 빛을 쏘아 올리는 의식으로, 외곽 생존자들에게는 닿을 수 없는 낙원의 상징으로 비친다.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer><span class="mono">EDEN ARCHIVE · 2062 EARLY ERA · THE LAST SANCTUARY</span></footer>
+<script>
+(function(){
+ var bar=document.getElementById('bar'),ul=document.getElementById('navLinks'),links=[].slice.call(document.querySelectorAll('.nav a.l'));
+ addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;links.forEach(function(a){var on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)ul.scrollLeft=a.offsetLeft-ul.clientWidth/2+a.clientWidth/2})})},{rootMargin:'-35% 0px -55% 0px'});
+ document.querySelectorAll('section[id]').forEach(function(x){io.observe(x)});
+})();
+</script>
+</body>
+</html>
