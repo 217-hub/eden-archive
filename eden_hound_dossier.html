@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDEN — Hound Personnel Dossier (EDF-SMB-2062-H02)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Syncopate:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#060706;--panel:#0b0d0c;--line:#ffffff1a;--bone:#ecebe8;--txt:#b9bdb9;--dim:#7c827e;--gr:#7fd99a;--gr2:#3f8f5b;--glow:#7fd99a40;--disp:"Syncopate","IBM Plex Sans KR",sans-serif;--num:"Big Shoulders Display","IBM Plex Sans KR",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font:300 16px/1.9 "IBM Plex Sans KR",sans-serif;word-break:keep-all;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at 50% 40%,transparent 45%,#000000b0)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+.mono{font:400 11px "Space Mono",monospace;letter-spacing:.14em;color:var(--dim)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px;position:relative}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,44px);background:#060706b8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:90}
+.brand{font:700 12px var(--disp);letter-spacing:.3em;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.brand i{width:6px;height:6px;border-radius:50%;background:var(--gr);box-shadow:0 0 10px var(--gr);animation:blink 3s ease-in-out infinite}
+.brand small{font:400 10px "Space Mono",monospace;letter-spacing:.1em;color:var(--dim)}
+.nav ul{display:flex;gap:22px;list-style:none;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.l{font:400 11px "Space Mono",monospace;letter-spacing:.12em;color:var(--dim);text-decoration:none;white-space:nowrap;padding:6px 0;border-bottom:1px solid transparent;transition:.25s}
+.nav a.l:hover,.nav a.l.on{color:var(--gr);border-color:var(--gr)}
+.bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gr);box-shadow:0 0 10px var(--gr);z-index:95}
+
+/* COVER */
+.cover{position:relative;padding:120px 0 56px;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 78% 40%,#142019,var(--ink) 70%)}
+.reticle{position:absolute;right:-140px;top:30px;width:min(640px,120vw);opacity:.55;pointer-events:none}
+.rot{transform-box:fill-box;transform-origin:center;animation:spin 100s linear infinite}.rot.rev{animation-duration:160s;animation-direction:reverse}
+.org{font:400 11px "Space Mono",monospace;letter-spacing:.18em;color:var(--gr)}
+.cover h1{font:400 12px var(--disp);letter-spacing:.5em;color:var(--dim);margin:22px 0 4px}
+.big{font:900 clamp(110px,24vw,300px)/.8 var(--num);letter-spacing:-.005em;background:linear-gradient(#fff 25%,#6a706c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 50px var(--glow))}
+.sub{font:400 13px "Space Mono",monospace;letter-spacing:.1em;color:var(--gr);margin:26px 0 34px}
+.meta{display:grid;grid-template-columns:1fr 1.4fr 1.6fr;border:1px solid var(--line);background:#0b0d0cd9;position:relative}
+.meta>div{padding:14px 18px;border-right:1px solid var(--line)}.meta>div:last-child{border:0}
+.k{display:block;font:400 10px "Space Mono",monospace;letter-spacing:.16em;color:var(--dim);margin-bottom:2px}
+.v{font-size:14px;font-weight:500;color:var(--bone)}
+.warn{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:14px 18px 14px 26px;border:1px solid #7fd99a55;background:#7fd99a0d;position:relative;font-size:14px;color:var(--txt)}
+.warn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:repeating-linear-gradient(135deg,var(--gr) 0 6px,var(--ink) 6px 12px)}
+.warn b{font:700 11px "Space Mono",monospace;letter-spacing:.12em;color:var(--gr);white-space:nowrap;margin-top:3px}
+
+/* ROSTER */
+.roster{margin-top:72px}
+.rrow{display:grid;grid-template-columns:64px 190px 1fr 1.1fr 24px;gap:16px;align-items:center;padding:16px 8px;border-top:1px solid var(--line);text-decoration:none;color:inherit;transition:.25s}
+.rrow:last-child{border-bottom:1px solid var(--line)}
+.rrow:hover{background:#7fd99a0f;padding-left:16px}
+.rn{font:900 38px/1 var(--num);color:#2e3632;transition:.25s}.rrow:hover .rn{color:var(--gr)}
+.rc{font:400 11px "Space Mono",monospace;letter-spacing:.14em;color:var(--gr)}
+.rname{font-weight:700;font-size:17px}
+.rrole{font-size:13px;color:var(--dim)}
+.arr{color:var(--dim);transition:.25s}.rrow:hover .arr{color:var(--gr);transform:translateX(4px)}
+
+/* RECORD */
+.rec{position:relative;margin-top:80px;scroll-margin-top:72px}
+.rec::before{content:attr(data-n);position:absolute;right:-6px;top:30px;font:900 clamp(160px,28vw,320px)/.8 var(--num);color:transparent;-webkit-text-stroke:1px #ffffff0f;pointer-events:none;z-index:0}
+.top{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--gr2);margin-bottom:28px;font:400 12px "Space Mono",monospace;letter-spacing:.14em}
+.fid{color:var(--gr)}
+.clr{color:var(--bone);border:1px solid #ffffff40;padding:2px 12px;border-radius:99px;font-size:11px}
+.clr.l4{color:var(--ink);background:var(--bone);border-color:var(--bone)}
+.rgrid{position:relative;z-index:1;display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;align-items:start}
+.pw{position:sticky;top:80px}
+.photo{position:relative;aspect-ratio:3/4;border:1px solid #ffffff30;background:radial-gradient(circle at 50% 35%,#18231c,#050605 72%);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:12px}
+.photo::before,.photo::after{content:"";position:absolute;width:18px;height:18px;border:0 solid var(--gr);z-index:4}
+.photo::before{top:6px;left:6px;border-width:2px 0 0 2px}.photo::after{bottom:6px;right:6px;border-width:0 2px 2px 0}
+.pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;filter:grayscale(.9) contrast(1.1)}
+.photo.has .ph{display:none}
+.scan{position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 3px,#7fd99a0a 3px 4px),linear-gradient(transparent 65%,#7fd99a22)}
+.scan::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#7fd99aa0,transparent);animation:sweep 6s linear infinite}
+.hud{position:relative;z-index:3;display:flex;justify-content:space-between;font:400 10px "Space Mono",monospace;letter-spacing:.12em;color:#ecebe8b8}
+.live{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:blink 2s infinite}
+.ph{position:relative;z-index:2;text-align:center}
+.ph .ic{display:block;font:400 22px "Space Mono",monospace;color:var(--gr);margin-bottom:6px}
+.ph .lb{display:block;font:400 11px "Space Mono",monospace;letter-spacing:.14em}
+.ph .hn{font-size:12px;color:var(--dim)}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.head h2{font:700 clamp(24px,3.6vw,34px)/1.3 "IBM Plex Sans KR",sans-serif;letter-spacing:-.01em}
+.call{font-size:13px;color:var(--gr);border:1px solid #7fd99a66;background:#7fd99a14;padding:1px 12px;border-radius:99px}
+.role{margin:8px 0 20px;font-size:14px;color:var(--txt);padding-left:12px;border-left:2px solid var(--gr2)}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-bottom:8px}
+.spec>div{padding:10px 14px;border-right:1px solid var(--line);background:#0b0d0cd9}.spec>div:last-child{border:0}
+.fld{margin-top:26px}
+.fld h3{display:flex;align-items:center;gap:10px;font:500 13px "IBM Plex Sans KR",sans-serif;letter-spacing:.06em;color:var(--bone);margin-bottom:8px}
+.fld h3::before{content:"";width:8px;height:8px;background:var(--gr);box-shadow:0 0 8px var(--gr)}
+.fld h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.fld p,.fld li{font-size:15px;color:var(--txt)}
+.fld ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.fld li{position:relative;padding-left:18px}
+.fld li::before{content:"▸";position:absolute;left:0;color:var(--gr);font-size:12px;top:2px}
+.fld li strong{color:#fff;font-weight:500}
+.rd{font:400 12px "Space Mono","IBM Plex Sans KR",monospace;color:#56705f;background:repeating-linear-gradient(135deg,#000 0 5px,#0b110d 5px 10px);border:1px solid #1d2b22;padding:0 8px;letter-spacing:.04em}
+.note{margin-top:28px;padding:18px 22px;border:1px solid var(--line);border-left:3px solid var(--gr);background:linear-gradient(90deg,#7fd99a0f,transparent);font-size:14.5px;color:#d3d8d4}
+.note .tag{display:block;font:700 11px "Space Mono","IBM Plex Sans KR",monospace;letter-spacing:.14em;color:var(--gr);margin-bottom:8px}
+.note.cls{border-style:dashed;border-color:#ffffff55;border-left:3px solid #fff;background:repeating-linear-gradient(135deg,#ffffff08 0 8px,transparent 8px 16px)}
+.note.cls .tag{color:#fff}
+footer{margin-top:120px;padding:40px 24px 60px;text-align:center;border-top:1px solid var(--line);position:relative}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.35}}
+@keyframes sweep{to{top:100%}}
+@media(max-width:860px){.rrow{grid-template-columns:48px 1fr 24px}.rc,.rrole{grid-column:2}.rname{grid-column:2}.arr{grid-row:1;grid-column:3}.rn{grid-row:1/4}}
+@media(max-width:720px){.meta{grid-template-columns:1fr}.meta>div{border-right:0;border-bottom:1px solid var(--line)}.rgrid{grid-template-columns:1fr}.pw{position:static;max-width:260px}.spec{grid-template-columns:1fr}.spec>div{border-right:0;border-bottom:1px solid var(--line)}.brand small{display:none}.nav ul{gap:14px;margin-left:12px}.reticle{opacity:.3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<nav class="nav">
+ <a class="brand" href="https://217-hub.github.io/eden-archive/"><i></i>EDEN 2062<small>← WORLD ARCHIVE</small></a>
+ <ul id="navLinks">
+  <li><a class="l" href="#hnd01">HND-01</a></li><li><a class="l" href="#hnd02">HND-02</a></li><li><a class="l" href="#hnd03">HND-03</a></li><li><a class="l" href="#hnd04">HND-04</a></li>
+ </ul>
+</nav>
+
+<header class="cover" id="top">
+ <svg class="reticle" viewBox="0 0 600 600" aria-hidden="true">
+  <g class="rot"><circle cx="300" cy="300" r="280" fill="none" stroke="#7fd99a" stroke-opacity=".4" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 11"/></g>
+  <g class="rot rev"><circle cx="300" cy="300" r="225" fill="none" stroke="#fff" stroke-opacity=".2" stroke-dasharray="40 14"/></g>
+  <circle cx="300" cy="300" r="165" fill="none" stroke="#7fd99a" stroke-opacity=".35"/>
+  <circle cx="300" cy="300" r="90" fill="none" stroke="#fff" stroke-opacity=".15"/>
+  <path d="M300 10V120M300 480V590M10 300H120M480 300H590" stroke="#7fd99a" stroke-opacity=".55"/>
+  <circle cx="300" cy="300" r="4" fill="#7fd99a"/>
+ </svg>
+ <div class="wrap">
+  <div class="org">EDEN DEFENSE FORCE — JOINT COMMAND &amp; SPECIAL MANAGEMENT BUREAU</div>
+  <h1>PERSONNEL DOSSIER</h1>
+  <div class="big">HOUND</div>
+  <div class="sub">EXPEDITIONARY CORPS : PATHFINDER UNIT 02 [HOUND]</div>
+  <div class="meta">
+   <div><span class="k">문서 번호</span><span class="v">EDF-SMB-2062-H02</span></div>
+   <div><span class="k">열람 등급</span><span class="v">LEVEL 3 (작전 지휘관·배속 자산 / 일부 말소)</span></div>
+   <div><span class="k">작성 부서</span><span class="v">원정사령부 인사과 / 특무관리국 감찰실 합동 편찬</span></div>
+  </div>
+  <div class="warn"><b>[WARNING]</b><span>본 문서의 무단 복제 및 성벽 외부 반출 적발 시 즉각 시민권 박탈 및 최전선 징벌 부대로 이관됨.</span></div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="roster">
+  <a class="rrow" href="#hnd01"><span class="rn">01</span><span class="rc">HND-01 · BISHOP</span><span class="rname">다미안 로스</span><span class="rrole">192cm / 98kg · 팀 리더</span><span class="arr">→</span></a>
+  <a class="rrow" href="#hnd02"><span class="rn">02</span><span class="rc">HND-02 · ANCHOR</span><span class="rname">코아 쇼</span><span class="rrole">201cm / 122kg · 전투·호위</span><span class="arr">→</span></a>
+  <a class="rrow" href="#hnd03"><span class="rn">03</span><span class="rc">HND-03 · ROMEO</span><span class="rname">레오나르도 밀러</span><span class="rrole">189cm / 85kg · 정찰·저격</span><span class="arr">→</span></a>
+  <a class="rrow" href="#hnd04"><span class="rn">04</span><span class="rc">HND-04 · PATCH</span><span class="rname">노아 리드</span><span class="rrole">185cm / 82kg · 의무·기술</span><span class="arr">→</span></a>
+ </div>
+
+ <!-- [HND-01] -->
+ <article id="hnd01" class="rec" data-n="01">
+  <div class="top"><span class="fid">[HND-01] // DAMIAN ROSS</span><span class="clr">LEVEL 3 CLEARANCE</span></div>
+  <div class="rgrid">
+   <div class="pw"><div class="photo">
+    <img class="pimg" src="images/Damian_profile.png" alt="다미안 로스 초상" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+    <div class="scan"></div>
+    <div class="hud"><span>CAM-01</span><span>HND-01</span></div>
+    <div class="ph"><span class="ic">[ + ]</span><span class="lb">PORTRAIT SLOT</span><span class="hn">이미지 URL 또는 파일 연결</span></div>
+    <div class="hud"><span>BISHOP</span><span><i class="live"></i>ACTIVE</span></div>
+   </div></div>
+   <div>
+    <div class="head"><h2>다미안 로스 (Damian Ross)</h2><span class="call">비숍 (Bishop)</span></div>
+    <p class="role">팀 리더 (작전 지휘·중거리 화력) · 재난 이전 민간군사기업(PMC) 요원 → 과도기 사설 경호대장 → 원정사령부 특별 임관</p>
+    <div class="spec"><div><span class="k">HEIGHT</span><span class="v">192cm</span></div><div><span class="k">WEIGHT</span><span class="v">98kg</span></div><div><span class="k">CLASSIFICATION</span><span class="v">특별 임관</span></div></div>
+    <div class="fld"><h3>신원 및 편입 경위</h3><p>구시대 분쟁 지역 계약직 용병 출신. 에덴 건립 초기, 내부 유력 인사 <span class="rd">[열람 불가: LEVEL 5 보안]</span>의 사설 무력을 총괄했으나 코어 배분권을 둘러싼 위원회 내부 숙청 과정에서 고용주 측이 실각함. 처분 대상 명단에 올랐으나, 본인이 보유한 내부 기밀 침묵 및 외곽 개척 성과 상납을 조건으로 원정선발대 지휘관 보직을 역제안하여 수용됨.</p></div>
+    <div class="fld"><h3>작전 행동 양식 및 전술 평가</h3><ul>
+     <li>교전 수칙 준수율은 낮으나 생환율과 임무 달성률은 원정사령부 내 최상위권 유지.</li>
+     <li>정면 교전보다 지형 유인, 심리적 압박, 소모율 최소화를 우선시함. 아군 부상 발생 시 상부 지시보다 분대원 회수를 우선하는 독단적 지휘 경향이 수차례 보고됨.</li>
+     <li><strong>보급창 특기 사항:</strong> 정규 보급 외 경로로 상급 방호 코트 및 총기 개조 부품을 지속 확보 중. 암시장 유착 정황이 의심되나 작전 효율을 고려해 묵인 상태.</li></ul></div>
+    <div class="note"><span class="tag">특무관리국 감찰 소견</span>“상층부 대면 시 지극히 협조적이고 정중한 태도를 유지하나, 제출하는 작전 보고서의 탄약 소모량과 회수 물자 내역에 상시 미세한 오차가 존재함. 충성심은 전무하며 철저히 이해타산에 따라 움직이는 인물. 단, 자신의 통제하에 들어온 인원과 ‘배속 자산(레조넌트)’에 대해서는 강한 독점적 보호 성향을 보이므로, 자산의 현장 생존 보장을 위한 방패막이로는 최적의 지휘관임.”</div>
+   </div>
+  </div>
+ </article>
+
+ <!-- [HND-02] -->
+ <article id="hnd02" class="rec" data-n="02">
+  <div class="top"><span class="fid">[HND-02] // KOA SHAW</span><span class="clr">LEVEL 3 CLEARANCE</span></div>
+  <div class="rgrid">
+   <div class="pw"><div class="photo">
+    <img class="pimg" src="images/Koa_profile.png" alt="코아 쇼 초상" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+    <div class="scan"></div>
+    <div class="hud"><span>CAM-02</span><span>HND-02</span></div>
+    <div class="ph"><span class="ic">[ + ]</span><span class="lb">PORTRAIT SLOT</span><span class="hn">이미지 URL 또는 파일 연결</span></div>
+    <div class="hud"><span>ANCHOR</span><span><i class="live"></i>ACTIVE</span></div>
+   </div></div>
+   <div>
+    <div class="head"><h2>코아 쇼 (Koa Shaw)</h2><span class="call">앵커 (Anchor)</span></div>
+    <p class="role">전투 및 근접 호위 (선봉 돌파·자산 전담 경호) · 외곽 유랑 생존자 (비정규 징집)</p>
+    <div class="spec"><div><span class="k">HEIGHT</span><span class="v">201cm</span></div><div><span class="k">WEIGHT</span><span class="v">122kg</span></div><div><span class="k">CLASSIFICATION</span><span class="v">비정규 징집</span></div></div>
+    <div class="fld"><h3>신원 및 편입 경위</h3><p>서부 해안 지대 출신 민간인. 외곽 제4방어선 인근에서 수송대를 습격한 변이체(Code Green 다수 및 Code Yellow 1개체) 무리를 화기 없이 근접 도검류만으로 단독 분쇄한 현장이 수비대에 포착됨. 신체 능력이 규격 외로 판정되어 즉각 징집 제안. 대상자는 직계 가족 전원의 에덴 내부 수용을 요구했으나 규정상 기각되었으며, 변이 징후가 관측된 연소자 자매 <span class="rd">[관리번호 R-███, 특무관리국 이관 여부는 본 등급에서 열람 불가]</span> 및 보호자 1인에 한해 내부 거주를 허가하는 조건부 계약으로 입대함.</p></div>
+    <div class="fld"><h3>작전 행동 양식 및 전술 평가</h3><ul>
+     <li>거치형 대구경 중화기를 도보 기동 간 단독 운용 가능한 유일한 인력. 실내 및 협소 지형 진입 시 대형 마체테를 이용한 무소음 척살 수행.</li>
+     <li>명령 복종도 양호. 다만 민간인 생존자 조우 시 불필요한 구호 행위로 작전 시간을 지연시킨 전례가 2건 기록됨.</li>
+     <li>비번 시 지급된 개인 보급품(정화 필터, 비상식량 등)을 성벽 외곽 거주 가족에게 반출하는 행위가 확인되었으나, 이탈 방지를 위한 유화책 일환으로 허가됨.</li></ul></div>
+    <div class="note"><span class="tag">특무관리국 감찰 소견</span>“위압적인 체격과 살상력에 반해 비전투 인원—특히 배속된 레조넌트—에 대한 물리적 접촉 시 극도로 통제되고 조심스러운 행동 양식을 보임. 외곽에 남은 가족의 안전 보장이 곧 목줄로 작용하고 있어 반란 및 탈영 위험도는 0%에 수렴함. 자산의 물리적 손실을 막을 최우선 육탄 방어벽으로 활용할 것.”</div>
+   </div>
+  </div>
+ </article>
+
+ <!-- [HND-03] -->
+ <article id="hnd03" class="rec" data-n="03">
+  <div class="top"><span class="fid">[HND-03] // LEONARDO MILLER</span><span class="clr">LEVEL 3 CLEARANCE</span></div>
+  <div class="rgrid">
+   <div class="pw"><div class="photo">
+    <img class="pimg" src="images/Leo_profile.png" alt="레오나르도 밀러 초상" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+    <div class="scan"></div>
+    <div class="hud"><span>CAM-03</span><span>HND-03</span></div>
+    <div class="ph"><span class="ic">[ + ]</span><span class="lb">PORTRAIT SLOT</span><span class="hn">이미지 URL 또는 파일 연결</span></div>
+    <div class="hud"><span>ROMEO</span><span><i class="live"></i>ACTIVE</span></div>
+   </div></div>
+   <div>
+    <div class="head"><h2>레오나르도 밀러 (Leonardo Miller)</h2><span class="call">로미오 (Romeo)</span></div>
+    <p class="role">정찰 및 경로 확보 (선행 침투·함정 해제·지정사수) · 외곽 암시장 밀수 운반책(Runner) → 징벌적 징집</p>
+    <div class="spec"><div><span class="k">HEIGHT</span><span class="v">189cm</span></div><div><span class="k">WEIGHT</span><span class="v">85kg</span></div><div><span class="k">CLASSIFICATION</span><span class="v">징벌적 징집</span></div></div>
+    <div class="fld"><h3>신원 및 편입 경위</h3><p>성벽 내외곽을 비공식 루트로 왕래하던 상습 밀수범. 치안 유지국 고위 간부 <span class="rd">[열람 불가]</span>의 내연녀에게 접근해 고가 보급품을 편취하려다 현행범으로 체포됨. 즉결 처형 또는 외곽 추방 대상이었으나, 미개척 오염 구역의 지형 숙지도와 탁월한 색적·저격 능력이 참작되어 제2선발대 척후병으로 강제 배속됨.</p></div>
+    <div class="fld"><h3>작전 행동 양식 및 전술 평가</h3><ul>
+     <li>중장거리 반자동 저격 및 투척 무기를 활용한 선행 초소 무력화에 특화. 변이체 군집의 이동 경로 예측 및 부비트랩 해체 속도가 매우 빠름.</li>
+     <li><strong>군기 위반 기록 (다수):</strong> 작전 대기 중 복장 불량(방독면 임의 탈착 후 용모 단장), 타 부대 여성 요원 및 관리국 여성 연구원 대상 불필요한 사적 접촉 시도 등 경징계 누적 11회.</li>
+     <li><strong>특이점:</strong> 평소 경박하고 불성실한 언행과 달리, 교전 돌입 시 심박수 변화가 거의 없으며 오사율이 극히 낮음. 약자나 비전투원을 엄폐물로 삼는 전술 지시에는 항명할 가능성이 높음.</li></ul></div>
+    <div class="note"><span class="tag">특무관리국 감찰 소견</span>“끊임없이 중심부 입성과 세속적 유흥을 입에 담으나, 정밀 심리 프로파일링 결과 만성적인 허무주의 징후가 기저에 깔려 있음(과거 동행자 변이 처분 이력 추정—세부 기록 유실). 여성 레조넌트 배속 시 과도한 친밀감 표시 및 구애 행위가 예상되나, 실질적인 위해나 강압을 가할 성향은 아님. 적정 선에서 제지하되 사기 유지용으로 방치 무방.”</div>
+   </div>
+  </div>
+ </article>
+
+ <!-- [HND-04] -->
+ <article id="hnd04" class="rec" data-n="04">
+  <div class="top"><span class="fid">[HND-04] // NOAH REED</span><span class="clr l4">LEVEL 4 APPENDIX</span></div>
+  <div class="rgrid">
+   <div class="pw"><div class="photo">
+    <img class="pimg" src="images/Noah_profile.png" alt="노아 리드 초상" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+    <div class="scan"></div>
+    <div class="hud"><span>CAM-04</span><span>HND-04</span></div>
+    <div class="ph"><span class="ic">[ + ]</span><span class="lb">PORTRAIT SLOT</span><span class="hn">이미지 URL 또는 파일 연결</span></div>
+    <div class="hud"><span>PATCH</span><span><i class="live"></i>ACTIVE</span></div>
+   </div></div>
+   <div>
+    <div class="head"><h2>노아 리드 (Noah Reed)</h2><span class="call">패치 (Patch)</span></div>
+    <p class="role">의무 및 기술 지원 (야전 처치·통신·폭발물·오염 수치 관리) · 민간 의학도 출신 → 외곽 무장 갱단 피랍 기술자 → 군 노획 인력</p>
+    <div class="spec"><div><span class="k">HEIGHT</span><span class="v">185cm</span></div><div><span class="k">WEIGHT</span><span class="v">82kg</span></div><div><span class="k">CLASSIFICATION</span><span class="v">군 노획 인력</span></div></div>
+    <div class="fld"><h3>신원 및 편입 경위</h3><p>대재난 이전 의과대학 재학 및 아마추어 무선통신 자격 보유. 외곽 무장 세력 <span class="rd">[블랙 독 잔당]</span> 본거지 소탕 작전 당시, 지하 작업실에서 강제 노역 중이던 대상자를 확보함. 정식 군의관 면허는 없으나 극한 환경에서의 외상 봉합, 수제 폭발물 조합, 구형 통신망 복구 능력이 즉시 전력감으로 평가되어 사면과 함께 편입됨.</p></div>
+    <div class="fld"><h3>작전 행동 양식 및 전술 평가</h3><ul>
+     <li>의료 자원이 극도로 제한된 현장에서 최소한의 지혈제와 봉합사만으로 전투 속행 가능한 상태를 만드는 데 능숙함. 환자의 통증 호소에는 냉담하나 처치 속도와 정확도는 정규 군의관을 상회.</li>
+     <li>분대 내 중화제 투여량 관리 및 미아즈마 농도 계측 전담.</li>
+     <li>만성 수면 부족 및 당분(사탕류) 상시 섭취 습관 있음. 전투 의지는 수동적이나 자기 방어용 카빈 사격술은 준수함.</li></ul></div>
+    <div class="note cls"><span class="tag">특무관리국 감찰 소견 [기밀 부록 — LEVEL 4 인가자 외 열람 주의]</span>“특무관리국 지침 제14조에 의거, 본 요원에게는 제2원정선발대 배속 레조넌트의 생체 징후, 공명 효율, 이상 행동 여부를 정기 보고할 부가 의무가 부여되어 있음. 단, 최근 리드의 보고서가 지나치게 간략화되고 팀 리더(로스)의 입김이 반영된 흔적이 포착됨. 갱단 억류 시절의 학습된 무력감 탓에 체제에 순응하는 듯 보이나, 분대원들과의 유대가 깊어질 경우 관리국 측 정보원으로서의 기능이 훼손될 우려가 있으니 주기적인 압박 요망.”</div>
+   </div>
+  </div>
+ </article>
+</main>
+
+<footer><span class="mono">EDF-SMB-2062-H02 · EDEN DEFENSE FORCE &amp; SPECIAL MANAGEMENT BUREAU</span></footer>
+
+<script>
+(function(){
+ var bar=document.getElementById('bar'),ul=document.getElementById('navLinks'),links=[].slice.call(document.querySelectorAll('.nav a.l'));
+ addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;links.forEach(function(a){var on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)ul.scrollLeft=a.offsetLeft-ul.clientWidth/2+a.clientWidth/2})})},{rootMargin:'-35% 0px -55% 0px'});
+ document.querySelectorAll('article[id]').forEach(function(x){io.observe(x)});
+})();
+</script>
+</body>
+</html>
